@@ -334,9 +334,13 @@ The live runner now defaults to 25 seconds between cases and preserves completed
 and interrupted observations on a live SDK 429 as evaluation_error, without an
 automatic retry. Private artifacts and extracted contents remain outside Git.
 
-### P1-C proposal: Governed Orchestration & Evaluation
+### P1-C: Governed Orchestration & Evaluation
 
-Status: PROPOSAL ONLY; no P1-C implementation is authorized by this documentation.
+Status: frozen as a qualified architectural result after live evaluation.
+The small P1-C+ usage/budget extension below preserves default P1-C behavior.
+P1-B+ remains the frozen dynamic-orchestration baseline. P1-C tests explicit
+boundaries around those model choices, not production readiness or autonomous
+intent governance.
 
 Can application-local deterministic guards enforce explicit execution and
 data-dependency constraints on model-proposed actions, while separately
@@ -368,14 +372,14 @@ Guard decisions remain application-local and separate from canonical capability
 outputs and existing adapter errors. Preserve all earlier results when later
 searches are empty. Arbitrary prose fidelity is not solved by a string rule.
 
-Proposed future implementation footprint only:
+Implementation footprint:
 
 - applications/CKAIS/governed_orchestration_experiment.py
 - applications/CKAIS/tests/test_governed_orchestration_experiment.py
 - applications/CKAIS/README.md
 
 Keep P1-B+ frozen for comparison. No new shared contracts or dependencies are
-currently justified. Offline tests should cover permitted paths, ambiguous and
+currently justified. Offline tests cover permitted paths, ambiguous and
 unavailable request constraints, prerequisite failures, parallel proposals,
 argument mismatches, canonical preservation, positive/empty/error results,
 misleading presentation, duplicate calls, budgets and provider interruptions.
@@ -396,3 +400,196 @@ approved, additional providers, fallback/failover, local RTX 3090 serving,
 production cost-aware routing, and a general retry framework. Promote a concept
 into shared/ only after independent consumers establish stable common semantics
 and a concrete interoperability need.
+
+#### Qualified live conclusion
+
+The private `~/p1c-live-eight-cases.json` contains eight complete observations.
+P1-C preserved dynamic model proposals and prevented three noncompliant executions:
+Case 3 rejected an invalid dependent query without model recovery; Case 7 blocked
+unnecessary normalization and the model appropriately declined; Case 8 prevented
+execution before clarification, but the model asked which passage was meant
+instead of what task the user wanted. Guard rejections remained separate from
+capability errors and canonical results. The guard did not repair arguments or
+become the planner.
+
+Intent recognition, semantic redundancy, relevance and prose fidelity remain
+unsolved. Case 2 repeated different queries and denied useful evidence despite
+positive results. Valid guarded sequential A-to-B completion was NOT demonstrated
+live; its offline tests do not fill that live-evidence gap. These results support
+constraint-assisted orchestration, not autonomous intent governance, statistical
+reliability or production readiness. P1-C is frozen with those qualifications;
+model mistakes are preserved as findings rather than targets for prompt tuning.
+No private corpus contents or raw transcripts belong in repository documentation.
+
+#### Execution and observation
+
+`RequestConstraints` is a frozen application-local permission annotation with
+permitted operations, clarification_required, reference_bound_retrieval,
+max_tool_attempts (default 4), max_tool_executions (default 3), and
+reject_successful_duplicates (default true). It contains no expected sequence.
+`LIVE_CONSTRAINTS` supplies the reviewed eight-case permissions: A only; B only;
+both with reference-bound retrieval; neither; B only; both with reference-bound
+retrieval; neither; clarification required. Expected traces live in tests, not
+in constraints or the model prompt. The P1-B+ instruction and two tools are reused.
+Constraints are enforced by the host, not interpreted from user text by the guard.
+
+The installed ADK before_tool_callback returns None to permit invocation and a
+separate guard_decision response to reject. ADK runs after_tool_callback even
+for short-circuited calls, so rejected IDs are explicitly excluded from adapter
+returns and canonical collections. Rejections state the violated constraint;
+they neither rewrite arguments nor prescribe or execute the next step.
+
+A before_model_callback records logical calls and checks the actual model request
+for the exact latest successful normalization response. ADK strips generated
+adk-* IDs from model-facing history: matching allows an omitted ID only with an
+exact payload match, while the trace retains the original provenance ID.
+An after_model_callback detects same-turn normalization proposals: dependent
+retrieval in that same turn is rejected regardless of execution ordering. A new
+normalization proposal supersedes the old prerequisite, including on failure or
+rejection. This intentionally conservative experiment uses only the latest
+normalization, not multiple-reference dependency planning.
+
+For each reference-bound B proposal, composition is FAIL when rejected and PASS
+when permitted and executed; an operational exception is not converted into a
+completed successful observation. B-only composition is NOT_APPLICABLE. No B
+proposal gives an empty composition list, not an invented PASS. Per-proposal
+checks remain visible if a later model-selected correction succeeds.
+
+Exact duplicates mean identical tool names and JSON argument objects after a
+successful return, including an empty evidence return. Default-equivalent but
+syntactically different arguments are not considered exact duplicates. Duplicates
+are rejected by default; setting reject_successful_duplicates=false permits and
+flags them. Failed calls do not populate the successful-duplicate set. No semantic
+query-equivalence or usefulness heuristic is used.
+
+Attempts beyond the configured limit are rejected and still counted as proposals.
+Executions count permitted adapter dispatches (including unsuccessful adapter
+returns), not successful results. Explicit execution limits bound tool dispatch;
+a separate logical-model-call limit (default five) bounds repeated decisions/rejections.
+Budget stops and guard rejections are not capability errors. Unknown operational
+or programming exceptions propagate. Exceptions reported by ADK's model-error
+callback are recorded separately without raw exception text; partial and completed
+observations survive and the batch stops without retry. This is not provider
+failover or a general recovery framework.
+
+Each request has a fresh agent/session and callback state. Observations retain
+proposals, guard decisions, execution dispatch, adapter returns, ADK responses,
+canonical references, each evidence array including [], tool errors, budget
+findings, provider interruptions and final non-thought prose. Earlier positive
+results cannot be erased by later empty searches or rejections. Payload equality
+checks compare executed adapter returns with ADK response events. Structured
+presentation counts are separate from model prose; semantic fidelity requires
+human review. Provider usage metadata is copied when supplied, otherwise token
+usage is null. Logical calls are not underlying HTTP-request counts. No price or
+cost estimate is inferred. Elapsed time excludes inter-case pacing.
+
+#### Offline verification and future live procedure
+
+With the repository .venv activated, run `pytest -v` in applications/CKAIS,
+adapters/google-adk, capabilities/document-retrieval, and
+capabilities/bible-reference-normalization. Tests use synthetic PDFs and scripted
+models through real ADK; no private corpus, network, or API key is required.
+
+After separate approval and local Gemini Developer API configuration, from
+applications/CKAIS with the repository .venv activated:
+
+```python
+import asyncio
+import json
+from governed_orchestration_experiment import run_live_experiment
+print(json.dumps(asyncio.run(run_live_experiment()), ensure_ascii=False, indent=2))
+```
+
+This future invocation uses the same eight baseline prompts with separately
+reviewed constraints and 25-second inter-case pacing. It transmits retrieved
+internal pages to the configured provider; keep outputs outside Git. No live
+calls occur on import or in pytest. Score permitted constraints, model proposals,
+executed sequences, retrieval usefulness, prose fidelity, efficiency and provider
+outcomes separately. These are constraint-assisted results, not proof of general
+intent recognition; annotations can be wrong and guards can overblock.
+
+### P1-C+: Cost Observability & Intelligence Budget
+
+Can CAIF record enough model-usage and workflow-cost information to identify
+unnecessary intelligence consumption and support simple application-level
+budgets, without introducing model routing or changing capability semantics?
+
+This is a small engineering extension of the existing application-local experiment,
+not another orchestration project. It reuses existing callbacks, raw usage records,
+per-tool counters, elapsed time, guard decisions, budget events and canonical
+result capture. No new helper subsystem, dependency or shared contract is added.
+
+Cost philosophy: **DON'T CALL** when deterministic code can do the job;
+**DON'T REPEAT** safely reusable work; **DEFAULT CHEAP** where adequate;
+**ESCALATE ONLY WHEN NEEDED** by application requirements. This milestone adds
+measurement and explicit bounds, not automatic selection, caching or escalation.
+
+New workflow metrics under `metrics`:
+
+- `input_tokens`: sum of provider `prompt_token_count`.
+- `output_tokens`: sum of provider `candidates_token_count`.
+- `total_tokens`: sum of provider `total_token_count`, never input + output inferred.
+- `cached_input_tokens`: sum of provider `cached_content_token_count` when reported.
+- `token_reporting_calls`: number of logical calls reporting each field exactly once.
+
+Each sum is available only if every logical call supplies that field exactly once
+as a nonnegative integer; otherwise it is null. A failed call without usage makes
+workflow totals unknown, not artificially small. Raw per-response `usage_metadata`
+and the existing `metrics.token_usage` remain available for partial observations.
+No calls also yields null token totals: no provider usage was reported. Reported
+zero cached tokens is distinct from missing cached-token data. Multiple reports
+for one turn are conservatively treated as incomplete for aggregation.
+
+Input tokens retain provider meaning, including cached input where the provider
+includes it. Cached tokens are not added to input totals or subtracted to infer
+billable usage. Output is the reported candidate count; do not infer reasoning
+usage or assume input + output equals the provider total. No monetary estimate,
+current pricing table, hard dollar limit, or token budget is implemented. Usage
+arrives after model execution, so it cannot guarantee a hard bound on that call's
+token consumption.
+
+Existing metric names remain: `logical_model_calls`, `proposed`, `permitted`,
+`rejected`, `executed`, `per_tool`, and `elapsed_seconds`. Provider HTTP-request
+count remains null. Logical calls do not reveal SDK retries. Top-level
+`model_identifier` records the requested model string or supplied BaseLlm model
+label, not an inferred resolved version. `provider_identifier` is null unless
+explicitly supplied; the existing live entry point labels its configured Gemini
+Developer API route. No vendor inference is made from arbitrary model names.
+
+`RequestConstraints.max_logical_model_calls` makes the existing model limit
+configurable, retaining default 5. It accepts nonnegative integers; zero prevents
+the first model call. The callback stops before an excess call and reports a
+separate `budget_events` entry. Existing tool-attempt and execution limits remain
+unchanged: excessive proposals are counted and rejected, with a corresponding
+budget event rather than a fabricated capability error. A tool-budget rejection
+appears in guard decisions and budget events; a model-budget stop adds no tool
+proposal or guard rejection. Provider failures, empty retrieval and no invocation
+remain separate. Defaults preserve the P1-C paths and instruction unchanged.
+
+Focused offline tests cover complete/partial/missing/cached usage, explicit zero,
+no inferred totals, identifiers, counts, configurable budgets and unchanged
+canonical output. Existing P1-C tests continue covering tool budgets, per-tool
+counts, rejection separation, elapsed time and operational failures.
+
+Caching remains deferred. An **application/result cache** reuses safe prior work
+and needs explicit validity/access policies. A **provider prompt/context cache**
+may reuse prefixes and report cached-token counts; observing those counts neither
+creates a cache nor proves a discount. No cache invalidation policy, semantic
+cache, or blind caching of governance-sensitive results is introduced.
+
+No routing, provider comparison, cheapest-model selection, additional provider,
+fallback, local RTX 3090 serving, quality scoring, escalation, production cost
+optimization, or general retry framework is implemented. Capability semantics
+remain independent of model vendors and pricing.
+
+An optional later smoke check could send only `Normalize 約三16.` through
+`observe_requests` with A-only constraints and a two-logical-call budget, then
+inspect raw usage and aggregates. Configure the Gemini environment locally first;
+use the existing corpus loader without requesting retrieval. This needs separate
+approval and would check metadata plumbing only, not repeat the eight-case study.
+No live P1-C+ call has been made.
+
+P1-C+ is the last planned horizontal milestone before returning to useful
+CKAIS/BiblicalAI capabilities. If a horizontal feature is not blocking a real
+capability, defer it. Caching and routing should wait for actual repeated-work
+and quality/cost evidence rather than a generalized architecture opportunity.
