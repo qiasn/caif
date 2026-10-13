@@ -254,7 +254,7 @@ class Observation:
 
 
 async def observe_requests(model, cases, *, corpus, case_delay_seconds=0,
-                           provider_identifier=None):
+                           provider_identifier=None, agent_factory=None):
     """Cases are (user message, RequestConstraints), never expected tool sequences."""
     records = []
     for index, (message, constraints) in enumerate(cases):
@@ -263,7 +263,8 @@ async def observe_requests(model, cases, *, corpus, case_delay_seconds=0,
         observation = Observation(message, constraints)
         observation.record['model_identifier'] = model if isinstance(model, str) else model.model
         observation.record['provider_identifier'] = provider_identifier
-        agent = baseline.create_agent(model, corpus=corpus)
+        factory = baseline.create_agent if agent_factory is None else agent_factory
+        agent = factory(model, corpus=corpus)
         agent.name = 'ckais_governed_experiment'
         agent.before_model_callback = observation.before_model
         agent.after_model_callback = observation.after_model

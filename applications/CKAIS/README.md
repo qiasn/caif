@@ -593,3 +593,94 @@ P1-C+ is the last planned horizontal milestone before returning to useful
 CKAIS/BiblicalAI capabilities. If a horizontal feature is not blocking a real
 capability, defer it. Caching and routing should wait for actual repeated-work
 and quality/cost evidence rather than a generalized architecture opportunity.
+
+## CKAIS Joshua Knowledge Workspace — Demo 1
+
+Demo 1 is a local browser application for **Ask + minimal Browse + Evidence**.
+FastAPI/Uvicorn serve one plain HTML/CSS/JavaScript page. No new dependencies,
+shared contracts, database, authentication, model routing, or persistent cache are
+introduced. The existing ignored three-PDF corpus remains local. The SDD remains
+unchanged; a replaceable hybrid AI-native presentation layer is a future document
+revision, not an architectural change in this demo.
+
+`joshua_workspace.py` supplies a document-only agent through the optional
+`agent_factory` argument of the existing governed `observe_requests()` runner.
+Omitting that argument preserves the existing P1-C/P1-C+ two-tool behavior.
+The Demo uses the unchanged document adapter/capability and `RequestConstraints`
+permitting only document retrieval, with existing default budgets (five logical
+model calls, four tool attempts, three executions). Fresh sessions, duplicate
+rejection, payload checks, usage reporting, and error separation are reused.
+The fixed workspace permission is not autonomous intent governance.
+
+### Start locally
+
+From the repository root, with the three PDFs already in
+`applications/CKAIS/data/p1b-corpus/`:
+
+```bash
+cd /home/cbtang01/git/caif
+source .venv/bin/activate
+export GOOGLE_GENAI_USE_VERTEXAI=FALSE
+# Keep your configured CAIF_ADK_MODEL and GEMINI_API_KEY (or GOOGLE_API_KEY)
+# in the server environment. Do not put credentials in files or the browser.
+python -m uvicorn joshua_workspace:app --app-dir applications/CKAIS --host 127.0.0.1 --port 8000
+```
+
+Open **http://127.0.0.1:8000/**. Starting the server, Browse, and View Source do
+not call Gemini. Submitting Ask explicitly invokes the configured model and sends
+retrieved internal pages to that provider. Missing model/key configuration returns
+an application error; Browse still works. No automatic retries are added.
+Use this as a loopback-only, single-user demo; do not expose it as a production
+service. Each Ask is independent; there is no conversational memory.
+
+### Three separate outputs
+
+- **AI-generated Answer** is non-authoritative model presentation. When no search
+  completed, the application reports that state. When completed searches all
+  returned empty arrays, it replaces model prose with “No matching evidence was
+  found in the searchable corpus.” Suppressed prose remains in diagnostics only.
+- **Canonical Evidence** retains every executed search's batch, including empty
+  batches and earlier positive results before later empty searches. Extracted page
+  text and canonical JSON are displayed without modifying RetrievedEvidence or
+  Citation. Repeated evidence may appear under multiple searches intentionally.
+- **P1-C+ Diagnostics** shows logical calls, proposed/permitted/executed/rejected
+  tool counts, reported tokens and coverage, elapsed time, guard decisions, tool
+  errors, budget stops and provider errors. Full observations remain inspectable.
+  Missing metrics are unavailable, not zero; logical calls are not HTTP requests.
+
+Generated text and extracted source text render as text, not executable HTML.
+A nonempty batch is only a lexical candidate: this application does not prove
+answer relevance, speaker attribution, or semantic citation fidelity. Earlier
+useful evidence remains visible even if final model prose overlooks it. No
+speaker, author, topic, or date metadata is inferred. A question such as “What did
+Pastor Li say about hospice?” may receive insufficient evidence: there is no
+verified speaker index, translation layer, or semantic/cross-language retriever.
+No evidence-grounded answer is shown after a no-tool clarification/decline; its
+raw model wording remains available in diagnostics.
+
+### Browse and original sources
+
+Browse lists mechanically known filenames, original page counts, and searchable
+versus empty/excluded page counts. There are no uploads or metadata editing.
+The catalogue and existing corpus index are rebuilt in memory at startup.
+
+View Source maps canonical `source_id` content hashes to a server-owned allowlist.
+`/source/<hash>?page=N#page=N` serves original PDF bytes only after identity and
+page-range checks. Client-supplied filesystem paths are never accepted. Changed
+or unavailable sources fail explicitly; restart after restoring/replacing files.
+Citation.uri remains null: source links are application presentation metadata.
+Browser PDF viewers vary in page-fragment support; the requested PDF page is
+also printed on the control for manual navigation. Source viewing can show pages
+excluded from machine-readable retrieval. HTTP responses use `Cache-Control:
+no-store`; the application writes no source contents or observations to disk.
+
+### Offline verification
+
+Run ordinary `pytest -v` in this directory and the existing adapter and two
+capability directories. Workspace tests use synthetic temporary PDFs and scripted
+models through real ADK, with network access blocked. They cover governed search,
+canonical payload preservation, all-batch retention, empty/no-invocation states,
+duplicate rejection, provider interruption, diagnostics, catalogue/source routing,
+page validation, changed-file detection and request/configuration errors. Existing
+P1-C/P1-C+ tests continue to exercise the unchanged default factory behavior.
+No live model evaluation or browser-level automation is claimed by these tests.

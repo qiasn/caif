@@ -315,3 +315,20 @@ def test_explicit_provider_label(corpus):
                                          corpus=corpus, provider_identifier='synthetic-test-provider'))
     assert r['provider_identifier'] == 'synthetic-test-provider'
     assert r['metrics']['provider_http_requests'] is None
+
+
+def test_optional_agent_factory_preserves_governance(corpus):
+    factories = []
+
+    def factory(model, *, corpus):
+        factories.append(model)
+        return app.baseline.create_agent(model, corpus=corpus)
+
+    model = Scripted(steps=[[b()], [b()]])
+    r, = asyncio.run(app.observe_requests(model, [('request', app.RequestConstraints((B,)))],
+                                         corpus=corpus, agent_factory=factory))
+    assert factories == [model]
+    assert r['metrics']['executed'] == 1
+    assert r['metrics']['rejected'] == 1
+    assert reasons(r) == [None, 'duplicate_successful_call']
+    assert all(c['event_equals_adapter_return'] for c in r['payload_checks'])
