@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "sources": [
+    {
+      "source_id": "sha256:fb08448ae719e68679e44dae36e3ab082e24fbe4af119e4788252721b79d3a99",
+      "classification": "public"
+    },
+    {
+      "source_id": "sha256:41702633a3c6df38a787157bc761a556d00ec1420ec9fc5dc77e9f9737c64471",
+      "classification": "public"
+    },
+    {
+      "source_id": "sha256:de976402341529f2ca0db403a0064f028469fb0bef459b5369f9350a8dc1adfc",
+      "classification": "public"
+    }
+  ]
+}

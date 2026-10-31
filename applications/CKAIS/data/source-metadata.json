@@ -1,0 +1,310 @@
+{
+  "version": "1.0",
+  "sources": [
+    {
+      "source_id": "sha256:fb08448ae719e68679e44dae36e3ab082e24fbe4af119e4788252721b79d3a99",
+      "display_title": {
+        "value": "AI知多少—年長朋友的AI話題",
+        "support": {
+          "basis": "document",
+          "pages": [
+            1
+          ],
+          "review_status": "document_supported",
+          "note": ""
+        }
+      },
+      "collection": {
+        "value": "Joshua",
+        "support": {
+          "basis": "configuration",
+          "pages": [],
+          "review_status": "curated",
+          "note": "Membership of the configured P1-B Joshua corpus; not proof of original event venue."
+        }
+      },
+      "event": {
+        "label": {
+          "value": "CBCGB約書亞團契",
+          "support": {
+            "basis": "document",
+            "pages": [
+              1
+            ],
+            "review_status": "document_supported",
+            "note": ""
+          }
+        },
+        "date": {
+          "value": "2026-01-05",
+          "support": {
+            "basis": "document",
+            "pages": [
+              1
+            ],
+            "review_status": "document_supported",
+            "note": "Title page prints 2026年1月5日."
+          }
+        }
+      },
+      "people": [
+        {
+          "label": "湯傳斌",
+          "role": "credited_presenter",
+          "support": {
+            "basis": "document",
+            "pages": [
+              1
+            ],
+            "review_status": "document_supported",
+            "note": "Name credited on the title page; not attribution of every quoted statement."
+          },
+          "aliases": [],
+          "alias_support": {
+            "basis": "human_curated",
+            "pages": [],
+            "review_status": "curated",
+            "note": "Lookup labels only; aliases do not establish identity, authorship or presenter role."
+          }
+        }
+      ],
+      "topics": [
+        {
+          "label": "AI",
+          "aliases": [
+            "人工智慧"
+          ],
+          "support": {
+            "basis": "human_curated",
+            "pages": [
+              1,
+              2
+            ],
+            "review_status": "curated",
+            "note": "Descriptive topic tag supported by these pages; not a relevance guarantee."
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "sha256:41702633a3c6df38a787157bc761a556d00ec1420ec9fc5dc77e9f9737c64471",
+      "display_title": {
+        "value": "從聖經的死亡觀看安樂死議題 / Biblical View on Death and Euthanasia",
+        "support": {
+          "basis": "document",
+          "pages": [
+            1
+          ],
+          "review_status": "document_supported",
+          "note": ""
+        }
+      },
+      "collection": {
+        "value": "Joshua",
+        "support": {
+          "basis": "configuration",
+          "pages": [],
+          "review_status": "curated",
+          "note": "Membership of the configured P1-B Joshua corpus; not proof of original event venue."
+        }
+      },
+      "event": {
+        "label": {
+          "value": null,
+          "support": {
+            "basis": "unknown",
+            "pages": [],
+            "review_status": "unconfirmed",
+            "note": "Original event/venue is not established."
+          }
+        },
+        "date": {
+          "value": null,
+          "support": {
+            "basis": "unknown",
+            "pages": [],
+            "review_status": "unconfirmed",
+            "note": "Dates in citations and the different event advertised on page 63 are not this presentation date."
+          }
+        }
+      },
+      "people": [
+        {
+          "label": "張立明 / Curtis Chang",
+          "role": "credited_presenter",
+          "support": {
+            "basis": "document",
+            "pages": [
+              1
+            ],
+            "review_status": "document_supported",
+            "note": "Title page prints 張立明 醫師 and Curtis Chang; credit does not attribute every quotation to him."
+          },
+          "aliases": [
+            "張立明",
+            "Curtis Chang",
+            "Dr. Chang",
+            "張立明醫師"
+          ],
+          "alias_support": {
+            "basis": "human_curated",
+            "pages": [],
+            "review_status": "curated",
+            "note": "Lookup labels only; aliases do not establish identity, authorship or presenter role."
+          }
+        }
+      ],
+      "topics": [
+        {
+          "label": "死亡",
+          "aliases": [
+            "death"
+          ],
+          "support": {
+            "basis": "human_curated",
+            "pages": [
+              1,
+              2
+            ],
+            "review_status": "curated",
+            "note": "Descriptive topic tag supported by these pages; not a relevance guarantee."
+          }
+        },
+        {
+          "label": "安樂死",
+          "aliases": [
+            "euthanasia"
+          ],
+          "support": {
+            "basis": "human_curated",
+            "pages": [
+              1,
+              30
+            ],
+            "review_status": "curated",
+            "note": "Descriptive topic tag supported by these pages; not a relevance guarantee."
+          }
+        },
+        {
+          "label": "安寧療護",
+          "aliases": [
+            "hospice",
+            "Hospice Care"
+          ],
+          "support": {
+            "basis": "human_curated",
+            "pages": [
+              2,
+              34
+            ],
+            "review_status": "curated",
+            "note": "Descriptive topic tag supported by these pages; not a relevance guarantee."
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "sha256:de976402341529f2ca0db403a0064f028469fb0bef459b5369f9350a8dc1adfc",
+      "display_title": {
+        "value": "李牧師_約書亞團契.pdf",
+        "support": {
+          "basis": "configuration",
+          "pages": [],
+          "review_status": "curated",
+          "note": "Filename fallback, not an inferred formal presentation title."
+        }
+      },
+      "collection": {
+        "value": "Joshua",
+        "support": {
+          "basis": "configuration",
+          "pages": [],
+          "review_status": "curated",
+          "note": "Membership of the configured P1-B Joshua corpus; not proof of original event venue."
+        }
+      },
+      "event": {
+        "label": {
+          "value": "波士頓郊區華人聖經教會 約書亞團契",
+          "support": {
+            "basis": "document",
+            "pages": [
+              1
+            ],
+            "review_status": "document_supported",
+            "note": ""
+          }
+        },
+        "date": {
+          "value": "2026-05-11",
+          "support": {
+            "basis": "document",
+            "pages": [
+              1
+            ],
+            "review_status": "document_supported",
+            "note": "Opening page prints 20260511; the separate 20251023 on page 5 is not used as the event date."
+          }
+        }
+      },
+      "people": [
+        {
+          "label": "李牧師",
+          "role": "mentioned_person",
+          "support": {
+            "basis": "document",
+            "pages": [
+              25,
+              26,
+              27,
+              28
+            ],
+            "review_status": "document_supported",
+            "note": "Mentioned in the text; presenter and author remain UNKNOWN/unconfirmed. No presenter credit is inferred from the filename or first-person text."
+          },
+          "aliases": [
+            "Pastor Li",
+            "Pastor Lee"
+          ],
+          "alias_support": {
+            "basis": "human_curated",
+            "pages": [],
+            "review_status": "curated",
+            "note": "Lookup labels only; aliases do not establish identity, authorship or presenter role."
+          }
+        }
+      ],
+      "topics": [
+        {
+          "label": "安寧療護",
+          "aliases": [
+            "hospice",
+            "Hospice Care"
+          ],
+          "support": {
+            "basis": "human_curated",
+            "pages": [
+              3
+            ],
+            "review_status": "curated",
+            "note": "Descriptive topic tag supported by these pages; not a relevance guarantee."
+          }
+        },
+        {
+          "label": "臨終關懷",
+          "aliases": [
+            "end-of-life care"
+          ],
+          "support": {
+            "basis": "human_curated",
+            "pages": [
+              30
+            ],
+            "review_status": "curated",
+            "note": "Descriptive topic tag supported by these pages; not a relevance guarantee."
+          }
+        }
+      ]
+    }
+  ]
+}

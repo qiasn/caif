@@ -684,3 +684,255 @@ duplicate rejection, provider interruption, diagnostics, catalogue/source routin
 page validation, changed-file detection and request/configuration errors. Existing
 P1-C/P1-C+ tests continue to exercise the unchanged default factory behavior.
 No live model evaluation or browser-level automation is claimed by these tests.
+
+## Demo 2 — Joshua Source Metadata & Contextual Retrieval
+
+Demo 2 extends the same workspace and startup command with explicit source context.
+It adds no dependency, shared contract, ontology, database, automatic metadata
+extraction, or new retrieval algorithm. Demo 1 remains the fallback when the
+catalogue is absent. The SDD is unchanged.
+
+### Curated source assertions
+
+`data/source-metadata.json` is application-local JSON, version `1.0`. It is **not
+ignored** and is eligible for later version control. `.gitignore` needs no change:
+only `data/p1b-corpus/` is ignored. Keep original PDFs there. Do not add confidential
+or pastoral-private metadata to the versionable catalogue. The initial file holds
+only controlled presentation metadata and short support notes, not page transcripts.
+
+Each source uses its existing full SHA-256 `source_id` and has:
+
+- `display_title` and `collection` facts;
+- `event.label` and `event.date` facts (ISO date or null);
+- `people` with `credited_presenter`, `mentioned_person`, or `credited_author`
+  roles, supported labels, and human-curated lookup aliases;
+- human-curated topic labels/aliases with supporting page locators;
+- per-assertion `support`: `basis`, `pages`, `review_status`, and a short `note`.
+
+Bases are `document`, `human_curated`, `configuration`, or `unknown`. Review status
+is respectively `document_supported`, `curated`, `curated`, or `unconfirmed`.
+Unknown fact values are null. Absent presenter/author credits display as
+“Unknown / unconfirmed”; aliases never create those credits. Collection membership
+asserted by configuration is distinct from a documented original event/venue.
+Bible-reference metadata is omitted; no Scripture indexing or correction occurs.
+
+The loader rejects malformed JSON, duplicate keys/identities, missing or unknown
+source identities, unknown fields, inconsistent support/status, invalid dates,
+and out-of-range support pages. A present catalogue must cover each configured
+source exactly once. Errors are explicit startup configuration failures, not
+empty search results. Missing metadata retains filename-based Demo 1 behavior.
+
+Initial assertions:
+
+| Source | Recorded context | Limits |
+| --- | --- | --- |
+| `AI知多少.pdf` | Display title `AI知多少—年長朋友的AI話題`; credited presenter 湯傳斌; CBCGB約書亞團契; 2026-01-05 (page 1); AI/人工智慧 topic (pages 1–2) | No English personal name or independent authorship inferred |
+| `death.pdf` | Bilingual title `從聖經的死亡觀看安樂死議題 / Biblical View on Death and Euthanasia`; credited presenter 張立明 / Curtis Chang (page 1); death, euthanasia, hospice topics | Original event/date unknown; Joshua membership is configured. Dates in cited material and page 63's different event are not this presentation's event date |
+| `李牧師_約書亞團契.pdf` | Filename display-title fallback; 波士頓郊區華人聖經教會 約書亞團契; 2026-05-11 (opening page); 李牧師 as mentioned person (pages 25–28); hospice and end-of-life-care topics (pages 3, 30) | Presenter and author UNKNOWN. Pastor Li / Pastor Lee are lookup aliases only. Page 5's separate date does not replace the opening-page date |
+
+Topic tags describe material in a source; they do not establish relevance of every
+page or attribute every quotation to a credited presenter. No full identity for
+Pastor Li is asserted. Human confirmation would be a future explicit metadata edit,
+not a consequence of model prose. The JSON file is authoritative for exact entries.
+
+### Browse and explicit Ask scope
+
+Browse supports collection, event, year, person, person-role and topic facets.
+Unknown dates do not match a year. Person and role filters must match the same
+person entry. NFC/casefold/whitespace-normalized exact label/alias matching is used;
+there is no fuzzy name resolution, substring identity matching, or inferred synonym
+expansion. Multiple matching sources remain candidates; entry order never resolves
+an ambiguous alias. Filters combine with AND, with OR among explicit source IDs.
+
+Cards show curated titles alongside original filenames, known dates/credits,
+mentioned people separately, topics, and expandable assertion support. Check
+individual documents and enable “Limit Ask to checked documents” to constrain Ask.
+An enabled empty selection means no documents, never all documents. Browse filters
+alone do not silently constrain Ask; the interface labels that distinction.
+Original View Source allowlisting and canonical Citation.uri remain unchanged.
+
+### Governed source context and retrieval
+
+The workspace supplies an application-local `retrieve_document_evidence` binding
+under the existing tool name and P1-C/P1-C+ budgets. This does not change the shared
+ADK adapter, retrieval capability, or canonical contracts. The model proposes:
+
+- `operation="catalogue"`: list matching source metadata; no PDF page retrieval;
+- `operation="search"` (default): select sources, then use the unchanged capability
+  to retrieve page evidence with `query` and `top_k`.
+
+Both operations accept `source_ids`, `person`, `role`, `topic`, `year`, `collection`,
+and `event`. User scope is enforced independently of model arguments. Unknown IDs,
+invalid filters or attempted scope broadening produce a separate application-tool
+`InvalidSourceSelection` error, not a guard rejection or a broadened search.
+Unmatched valid filters return `no_metadata_source_match` and do not invoke page
+retrieval. No argument repair or automatic alternative search takes place.
+
+Selection occurs **before lexical ranking/top-k**, by supplying selected paths to
+the existing caller-controlled corpus interface. All-source searches reuse the
+loaded corpus; subset searches rebuild a temporary corpus without a persistent
+cache, and without touching capability internals. Canonical evidence objects,
+filenames in Citation.title, page locators, trust labels, and null Citation.uri are
+unchanged. Source context is application transport/presentation data alongside
+those objects, never appended to their content or canonical fields.
+
+The model receives the catalogue within the user-selected scope and still chooses
+whether to list, retrieve, clarify or decline. A catalogue lookup does not cause
+Python to initiate another tool call. Source metadata supports selection; it does
+not turn deterministic filtering into an autonomous planner or solve relevance.
+
+The unchanged experiment records tool envelopes. The workspace projects them into
+`source_context_results` and actual `evidence_results`, retaining exact original
+adapter returns, tool responses, payload checks and call IDs in diagnostics.
+Metadata-only operations never populate the workspace's canonical evidence list.
+All tool dispatches still consume the existing budget, including catalogue lookups;
+separate operation/status fields distinguish them from completed page searches.
+
+Visible states remain distinct:
+
+| State | Presentation |
+| --- | --- |
+| Metadata-only catalogue match | Deterministic source listing under Source Context; not a generated evidence answer |
+| No source match | No sources matched filters/scope; no page retrieval performed |
+| Page search returns `[]` | No matching evidence in searchable content; unsupported model prose suppressed |
+| No tool/page invocation | Search not completed/performed; no fabricated evidence |
+| Guard, tool, provider, or budget failure | Original separate diagnostic collections, with earlier results retained |
+
+All earlier evidence and source-context batches remain available after later empty
+results or failures. Nonempty candidates still do not prove model prose is faithful.
+Catalogue-only prose is replaced by the deterministic listing, while raw model
+presentation remains inspectable in diagnostics.
+
+Expected uses: Dr. Chang queries can select the credited source; Pastor Li/Lee
+queries can find the mentioned-person source without upgrading its attribution;
+“presentations about death” can list curated topic matches; “Joshua in 2026” can
+list supported dates in this small catalogue without claiming a complete programme.
+The lexical retriever and cross-language limitations are unchanged.
+
+### Demo 2 verification
+
+Synthetic offline tests cover source/hash integrity, assertions and unknowns,
+alias ambiguity, scope enforcement, filtering before top-k, catalogue versus empty
+page retrieval, canonical preservation, governed call/duplicate/budget accounting,
+Browse filters, and absent/malformed catalogue behavior. No real document text or
+private metadata enters fixtures. Live model behavior is not asserted by these tests.
+No Gemini invocation is required for catalogue or local retrieval qualification.
+
+## Demo 3A — member experience and authorization foundation
+
+Demo 3A adds application-local authorization, three-document Browse pages, and
+separate normal/support response projections. It adds no authentication library,
+identity provider, database, shared contract, or dependency. The SDD is unchanged.
+
+### Source policy
+
+`data/source-access.json` must identify every configured source exactly once by
+its canonical SHA-256 source ID. Missing, malformed, duplicate, unknown, or
+incomplete entries fail startup. All three current Joshua PDFs are approved for
+public access and classified as `public`. Future Joshua-only documents can use
+`joshua_members`; `restricted` is reserved and denied to every Demo 3A profile.
+
+This manifest is separate from curated source metadata and canonical evidence
+labels. Existing RetrievedEvidence/Citation objects remain unchanged, including
+canonical `internal` classification and null Citation.uri. Application permissions
+are determined by the manifest, never by model output or trust labels.
+
+### Fixed local simulated identities
+
+The server resolves one profile at startup. It accepts no browser identity claims.
+Headers, cookies, and query parameters do not select an identity; extra Ask body
+fields, including role claims, are rejected. Restart to change profiles.
+
+| Profile | Document access | Diagnostics |
+| --- | --- | --- |
+| `public` (default) | Public only | No |
+| `joshua_member` | Public + Joshua | No |
+| `developer_support` | Public only | Own request only |
+| `joshua_member_support` | Public + Joshua | Own request only |
+
+Every non-public profile requires `CKAIS_LOCAL_SIMULATION=1`. The page visibly
+shows **Local Simulation Mode** whenever that setting is active. Support status
+is independent of membership. There is no authentication or secure multi-user
+session: anyone controlling the server process can change its profile. Bind only
+to loopback; hostname/origin checks supplement that binding, not replace it.
+
+From the repository root, start the member view:
+
+```bash
+CKAIS_LOCAL_SIMULATION=1 CKAIS_LOCAL_PROFILE=joshua_member \
+  .venv/bin/python -m uvicorn joshua_workspace:app \
+  --app-dir applications/CKAIS --host 127.0.0.1 --port 8000
+```
+
+Stop it before starting the support-only view on the same port:
+
+```bash
+CKAIS_LOCAL_SIMULATION=1 CKAIS_LOCAL_PROFILE=developer_support \
+  .venv/bin/python -m uvicorn joshua_workspace:app \
+  --app-dir applications/CKAIS --host 127.0.0.1 --port 8000
+```
+
+Use `CKAIS_LOCAL_PROFILE=joshua_member_support` to inspect diagnostics while
+searching with membership and diagnostic privileges together. All profiles can
+access the three current public PDFs. Public mode
+requires neither setting (ensure inherited profile/simulation variables are unset).
+Open <http://127.0.0.1:8000/>. Browse and source viewing make no model calls.
+Submitting Ask with available documents still explicitly invokes the previously
+configured model/provider; offline validation never submits requests to Gemini.
+
+### Enforcement and presentation
+
+Authorization precedes Browse filters, facet generation, counts, and pagination.
+Ask intersects authorized documents with explicit user selection and tool filters;
+the model cannot broaden that scope. Only that catalogue reaches the model, and
+only selected paths enter retrieval before ranking/top-k. Evidence source IDs are
+validated before tool results reach the model and again before browser projection.
+Unexpected out-of-scope evidence fails the request closed. Filename-only Demo 1
+fallback uses the same authorized binding. Direct PDF routes authorize before
+reading bytes or checking the requested page. Unknown/inaccessible IDs share safe
+errors. PDF hashes remain identifiers, not bearer permissions.
+
+Normal `/ask` responses contain only `answer`, `evidence` (excerpts, citations and
+source presentation data), and `sources` (metadata listings). They omit canonical
+JSON records, tool traces, provider information, usage and governance diagnostics.
+Support profiles additionally receive a server-projected `diagnostics` record and
+canonical evidence/context batches for their own authorized request. Operational
+exception text is excluded; existing governed usage records and cost metrics are
+preserved. There is no cross-request diagnostics store or global support browser.
+
+`/documents` returns `items`, `page`, fixed `page_size=3`, authorized filtered
+`total_items`/`total_pages`, and facets from authorized documents. Ordering is
+stable by display title/filename and source ID. Pages are one-based; page zero is
+invalid, beyond-end pages are empty, and zero matches has zero total pages.
+Filters reset the UI to page one. Checked documents persist across pages and
+filter changes, with a total selection count and Clear selection control. Browse
+filters alone do not constrain Ask; an enabled empty explicit selection means no
+documents and makes no model call. `/profile` returns only the current fixed
+profile, simulation indication, and support UI capability.
+
+### Offline verification and remaining scope
+
+Tests use synthetic temporary PDFs, scripted models, and blocked network access.
+Coverage includes all four profiles, reserved restricted denial, forged browser
+claims, unknown/unauthorized ID equivalence, PDF URLs, metadata/facet/count leakage,
+explicit scope, pre-top-k filtering, unauthorized evidence injection, model-context
+isolation, no-metadata fallback, normal/support projections, manifest failures,
+pagination, and existing governance/canonical/cost regressions.
+
+Run these separately from the repository root:
+
+```bash
+(cd applications/CKAIS && ../../.venv/bin/python -m pytest -q)
+(cd adapters/google-adk && ../../.venv/bin/python -m pytest -q)
+(cd capabilities/document-retrieval && ../../.venv/bin/python -m pytest -q)
+(cd capabilities/bible-reference-normalization && ../../.venv/bin/python -m pytest -q)
+.venv/bin/python -m pip check
+git diff --check
+```
+
+Demo 3B must replace the simulated principal resolver with verified identity and
+membership, secure session/sign-out/revocation behavior, and deployment controls.
+No registration, login, password storage, membership verification, or production
+multi-user security is claimed here. PDF access releases the authorized original
+whole document; the page parameter is a navigation aid, not page-level redaction.
+Lexical relevance and generated-answer fidelity retain their existing limitations.

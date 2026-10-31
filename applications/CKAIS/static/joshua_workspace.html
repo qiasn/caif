@@ -1,22 +1,144 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CKAIS Joshua Knowledge Workspace — Demo 1</title>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CKAIS Joshua Knowledge Workspace — Demo 3A</title>
 <style>
-body{font:16px system-ui,sans-serif;background:#f5f6f8;color:#192737;margin:0}header,main{max-width:1150px;margin:auto;padding:24px}h1{font-size:1.65rem}main{display:grid;grid-template-columns:260px 1fr;gap:24px}section,aside,article{background:white;padding:20px;border:1px solid #dce1e6;border-radius:8px;margin-bottom:16px}textarea{box-sizing:border-box;width:100%;font:inherit;padding:12px}button{background:#235576;color:white;border:0;padding:12px 20px;border-radius:5px;cursor:pointer}button:disabled{opacity:.5}pre,.prose{white-space:pre-wrap;overflow-wrap:anywhere}pre{font-size:.85rem}small{color:#526071}a{color:#185b86}details{margin-top:12px}#metrics{line-height:1.8}@media(max-width:750px){main{display:block}}[role=status]{padding:8px 0}
-</style></head><body>
-<header><h1>CKAIS Joshua Knowledge Workspace — Demo 1</h1><p>Ask about the local Joshua documents. Inspect the evidence and open the original source.</p><small>Local demonstration. Asking sends retrieved internal pages to the configured model provider. Browse and View Source do not call a model.</small></header>
-<main><aside><h2>Browse</h2><div id="documents">Loading documents…</div></aside><div>
-<section><h2>Ask</h2><form id="ask"><label for="question">Your question</label><textarea id="question" required maxlength="4000" rows="3" placeholder="What did Pastor Li say about hospice?"></textarea><p><button id="submit">Ask the documents</button></p></form><div id="status" role="status" aria-live="polite"></div></section>
-<section><h2>AI-generated Answer</h2><small id="answer-label">Generated presentation is not canonical evidence.</small><p id="answer" class="prose">Submit a question to begin.</p></section>
-<section><h2>Canonical Evidence</h2><small>Unmodified extracted page text and citations. Lexical candidates may not support an answer. Source trust remains unverified.</small><div id="evidence"></div></section>
-<section><h2>P1-C+ Diagnostics</h2><div id="metrics">No request yet.</div><details><summary>Full observation (including raw model presentation)</summary><pre id="diagnostics"></pre></details></section>
-</div></main><script>
-const $=id=>document.getElementById(id); let catalogue=[];
+body{font:16px system-ui,sans-serif;background:#f5f6f8;color:#192737;margin:0}
+header,main{max-width:1200px;margin:auto;padding:24px}h1{font-size:1.65rem}
+main{display:grid;grid-template-columns:310px 1fr;gap:24px}
+section,aside,article{background:white;padding:20px;border:1px solid #dce1e6;border-radius:8px;margin-bottom:16px}
+textarea,select{box-sizing:border-box;width:100%;font:inherit;padding:8px;margin-bottom:8px}
+button{background:#235576;color:white;border:0;padding:12px 20px;border-radius:5px;cursor:pointer}
+button:disabled{opacity:.5}pre,.prose{white-space:pre-wrap;overflow-wrap:anywhere}pre{font-size:.85rem}
+small{color:#526071}a{color:#185b86}details{margin-top:12px}#metrics{line-height:1.8;white-space:pre-wrap}
+label{display:block;margin:8px 0}[role=status]{padding:8px 0}@media(max-width:800px){main{display:block}}
+</style>
+</head>
+<body>
+<header><h1>CKAIS Joshua Knowledge Workspace — Demo 3A</h1>
+<p>Ask about the local Joshua documents. Browse source context, inspect evidence, and open original pages.</p>
+<small>Local demonstration. Asking sends authorized source metadata and retrieved pages to the configured model provider. Browse and View Source do not call a model.</small></header>
+<p id="profile" role="status"></p>
+<main>
+<aside>
+<h2>Browse</h2>
+<p>Catalogue metadata describes sources; it is not page evidence or a complete fellowship schedule.</p>
+<div id="filters"></div>
+<label><input id="limit-scope" type="checkbox"> Limit Ask to checked documents</label>
+<small id="scope-status">Ask can use all authorized documents.</small>
+<div id="documents">Loading documents…</div><button id="previous" type="button">Previous</button> <span id="page-status"></span> <button id="next" type="button">Next</button><button id="clear-selection" type="button">Clear selection</button>
+</aside>
+<div>
+<section><h2>Ask</h2>
+<form id="ask"><label for="question">Your question</label>
+<textarea id="question" required maxlength="4000" rows="3" placeholder="What did Pastor Li say about hospice?"></textarea>
+<p><button id="submit">Ask the documents</button></p></form>
+<div id="status" role="status" aria-live="polite"></div></section>
+<section><h2>AI-generated Answer</h2><small id="answer-label">Verify generated answers against the sources.</small>
+<p id="answer" class="prose">Submit a question to begin.</p></section>
+<section><h2>Source Context — Catalogue Metadata</h2>
+<small>Source selection and catalogue listings are separate from RetrievedEvidence. Mentioned people and lookup aliases do not establish presenter or author credit.</small>
+<div id="context"></div></section>
+<section><h2>Supporting evidence</h2>
+<small>Extracted source passages and original PDF pages. Verify the answer against these sources.</small>
+<div id="evidence"></div></section>
+<section id="support" hidden><h2>Developer diagnostics</h2><div id="metrics">No request yet.</div>
+<details><summary>Request diagnostics</summary><pre id="diagnostics"></pre></details></section>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);
+let page=1, totalPages=0;
+const selected=new Set();
+const filters={};
 function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n;}
-function sourceLink(c,page=1){const a=node('a',`View Source — PDF page ${page}`);a.href=`${c.source_url}?page=${page}#page=${page}`;a.target='_blank';a.rel='noopener';return a;}
-async function load(){try{const r=await fetch('/documents');if(!r.ok)throw Error('Cannot load documents');catalogue=await r.json();$('documents').replaceChildren();for(const c of catalogue){const d=node('p','');d.append(node('strong',c.title),node('p',`${c.pages} pages · ${c.searchable_pages} searchable · ${c.excluded_pages} excluded/empty`),sourceLink(c));$('documents').append(d);}}catch(e){$('documents').textContent=e.message;}}
-$('ask').addEventListener('submit',async e=>{e.preventDefault();$('submit').disabled=true;$('status').textContent='Searching and preparing a response…';$('answer').textContent='';$('evidence').replaceChildren();$('metrics').textContent='Pending';$('diagnostics').textContent='';try{const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('question').value})});if(!r.ok){const error=await r.json();throw Error(typeof error.detail==='string'?error.detail:'Request failed');}const data=await r.json();$('answer').textContent=data.answer.text;$('answer-label').textContent=data.answer.generated?'AI-generated synthesis — verify against the evidence.':'Application status — unsupported generated prose is not displayed as an answer.';
-for(const batch of data.evidence_results){$('evidence').append(node('p',`Search ${batch.call_id}: ${batch.payload.evidence.length} candidate pages`));for(const item of batch.payload.evidence){const card=node('article','');card.append(node('h3',`${item.citation.title} — ${item.citation.location}`));const content=node('details','');content.append(node('summary','Original extracted page text'),node('pre',item.content));card.append(content);const c=catalogue.find(c=>c.source_id===item.citation.source_id);const match=/^PDF page ([1-9][0-9]*)$/.exec(item.citation.location||'');if(c&&match&&Number(match[1])<=c.pages)card.append(sourceLink(c,Number(match[1])));const raw=node('details','');raw.append(node('summary','Canonical RetrievedEvidence / Citation'),node('pre',JSON.stringify(item,null,2)));card.append(raw);$('evidence').append(card);}}
-const d=data.diagnostics,m=d.metrics;const value=x=>x===null||x===undefined?'unavailable':x;$('metrics').textContent=`Model calls: ${m.logical_model_calls} · Tool proposals: ${m.proposed} · Permitted: ${m.permitted} · Executed: ${m.executed} · Rejected: ${m.rejected}\nTokens — input: ${value(m.input_tokens)}, output: ${value(m.output_tokens)}, total: ${value(m.total_tokens)}, cached input: ${value(m.cached_input_tokens)}\nElapsed: ${m.elapsed_seconds.toFixed(2)} seconds · Tool errors: ${d.tool_errors.length} · Budget stops: ${d.budget_events.length} · Provider errors: ${d.infrastructure_errors.length}`;$('metrics').style.whiteSpace='pre-wrap';$('diagnostics').textContent=JSON.stringify(d,null,2);$('status').textContent=(d.infrastructure_errors.length||d.budget_events.length||d.tool_errors.length||m.rejected)?'Completed with errors, rejections, or limits; inspect diagnostics. Earlier evidence is retained.':'Request completed.';
-}catch(e){$('status').textContent=e.message;$('answer').textContent='No answer completed.';$('metrics').textContent='Request did not complete.';}finally{$('submit').disabled=false;}});load();
+function sourceLink(c,page=1){
+  const a=node('a',`View Source — PDF page ${page}`);
+  a.href=`${c.source_url}?page=${page}#page=${page}`;a.target='_blank';a.rel='noopener';return a;
+}
+function details(label,value){
+  const d=node('details','');d.append(node('summary',label),node('pre',JSON.stringify(value,null,2)));return d;
+}
+function describe(c){
+  const card=node('article',''),m=c.metadata;
+  card.append(node('strong',m?.display_title.value||c.title));
+  card.append(node('p',`File: ${c.title} · ${c.pages} pages · ${c.searchable_pages} searchable · ${c.excluded_pages} excluded/empty`));
+  if(m){
+    const people=role=>m.people.filter(p=>p.role===role).map(p=>p.label).join('; ')||'Unknown / unconfirmed';
+    card.append(node('p',`Collection: ${m.collection.value||'Unknown'} (collection membership is not an event venue)`));
+    card.append(node('p',`Event: ${m.event.label.value||'Unknown'} · Date: ${m.event.date.value||'Unknown'}`));
+    card.append(node('p',`Credited presenter: ${people('credited_presenter')} · Credited author: ${people('credited_author')}`));
+    const mentioned=m.people.filter(p=>p.role==='mentioned_person').map(p=>p.label).join('; ');
+    if(mentioned)card.append(node('p',`Mentioned person (not presenter credit): ${mentioned}`));
+    card.append(node('p',`Curated topics: ${m.topics.map(t=>t.label).join('; ')||'Not catalogued'}`));
+
+  }else card.append(node('p','No curated metadata: Demo 1 filename-based source.'));
+  card.append(sourceLink(c));return card;
+}
+function scopeStatus(){
+  $('scope-status').textContent=$('limit-scope').checked?
+    `${selected.size} explicitly selected documents. Browse filters do not automatically change Ask scope.`:
+    'Ask can use all authorized documents. Browse filters alone do not constrain Ask.';
+}
+async function browse(){
+  const params=new URLSearchParams({page:String(page)});
+  for(const [key,select] of Object.entries(filters))if(select.value)params.set(key,select.value);
+  try{
+    const r=await fetch('/documents?'+params);if(!r.ok)throw Error('Cannot filter documents');
+    const data=await r.json(),docs=data.items;totalPages=data.total_pages; $('page-status').textContent=`Page ${data.total_pages?page:0} of ${data.total_pages} · ${data.total_items} documents`; $('previous').disabled=page<=1; $('next').disabled=page>=totalPages; $('documents').replaceChildren();
+    if(!docs.length)$('documents').append(node('p','No catalogue sources match these filters.'));
+    for(const c of docs){
+      const card=describe(c),label=node('label',''),check=document.createElement('input');
+      check.type='checkbox';check.checked=selected.has(c.source_id);
+      check.addEventListener('change',()=>{if(check.checked)selected.add(c.source_id);else selected.delete(c.source_id);scopeStatus();});
+      label.append(check,document.createTextNode(' Select for Ask'));card.prepend(label);$('documents').append(card);
+    }
+  }catch(e){$('documents').textContent=e.message;}
+}
+async function load(){
+  try{
+    const identity=await (await fetch('/profile')).json(); $('profile').textContent=(identity.simulation?'Local Simulation Mode — ':'')+identity.profile; $('support').hidden=!identity.support;
+    const r=await fetch('/documents');if(!r.ok)throw Error('Cannot load documents');const values=(await r.json()).facets;
+    for(const [key,label] of Object.entries({collection:'Collection',event:'Event',year:'Year',person:'Person',role:'Person role',topic:'Topic'})){
+      const container=node('label',label),select=document.createElement('select');
+      select.append(new Option('All / no filter',''));
+      for(const v of [...new Set(values[key])].sort())select.append(new Option(v,v));
+      select.addEventListener('change',()=>{page=1;browse();});filters[key]=select;container.append(select);$('filters').append(container);
+    }
+    await browse();
+  }catch(e){$('documents').textContent=e.message;}
+}
+$('previous').onclick=()=>{if(page>1){page--;browse();}};
+$('next').onclick=()=>{if(page<totalPages){page++;browse();}};
+$('clear-selection').onclick=()=>{selected.clear();scopeStatus();browse();};
+$('limit-scope').addEventListener('change',scopeStatus);
+$('ask').addEventListener('submit',async e=>{
+  e.preventDefault();$('submit').disabled=true;$('status').textContent='Searching and preparing a response…';
+  $('answer').textContent='';$('context').replaceChildren();$('evidence').replaceChildren();
+  $('metrics').textContent='Pending';$('diagnostics').textContent='';
+  try{
+    const body={question:$('question').value};
+    if($('limit-scope').checked)body.source_ids=[...selected];
+    const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!r.ok){const error=await r.json();throw Error(typeof error.detail==='string'?error.detail:'Request failed');}
+    const data=await r.json();$('answer').textContent=data.answer.text;
+    $('answer-label').textContent=data.answer.generated?'AI-generated synthesis — verify against the evidence.':
+      'Application status or metadata listing — not an evidence-grounded generated answer.';
+    for(const source of data.sources)$('context').append(describe(source));
+    if(!data.evidence.length)$('evidence').append(node('p','No supporting page evidence was returned.'));
+    for(const item of data.evidence){
+      const card=node('article','');card.append(node('h3',`${item.citation.title} — ${item.citation.location}`),node('p',item.excerpt));
+      const match=/^PDF page ([1-9][0-9]*)$/.exec(item.citation.location||'');
+      if(match)card.append(sourceLink(item.source,Number(match[1])));
+      $('evidence').append(card);
+    }
+    if(data.diagnostics){
+      $('metrics').textContent='Diagnostics for this request and its authorized document scope.';
+      $('diagnostics').textContent=JSON.stringify(data.diagnostics,null,2);
+    }
+    $('status').textContent='Request completed.';
+  }catch(e){$('status').textContent=e.message;$('answer').textContent='No answer completed.';$('metrics').textContent='Request did not complete.';}
+  finally{$('submit').disabled=false;}
+});
+load();
 </script></body></html>
