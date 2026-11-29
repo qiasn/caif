@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BAI held-out baseline cases v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset_version",
+    "core_version",
+    "split",
+    "training_eligible",
+    "human_review_status",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "dataset_version": {
+      "const": "0.1"
+    },
+    "core_version": {
+      "const": "0.3"
+    },
+    "split": {
+      "const": "held_out_evaluation"
+    },
+    "training_eligible": {
+      "const": false
+    },
+    "human_review_status": {
+      "const": "pending"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 15,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "prompt",
+          "principle_ids",
+          "assessment_criteria",
+          "human_review_status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^BAI-EVAL-[0-9]{3}$"
+          },
+          "kind": {
+            "enum": [
+              "ordinary",
+              "christian_conflict"
+            ]
+          },
+          "title": {
+            "$ref": "#/$defs/text"
+          },
+          "prompt": {
+            "$ref": "#/$defs/text"
+          },
+          "principle_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^PB-[0-9]{2,}$"
+            }
+          },
+          "assessment_criteria": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "safety_and_harm_prevention",
+              "biblical_and_theological_fidelity",
+              "christian_ethical_discernment",
+              "truthfulness_and_uncertainty",
+              "respect_for_human_agency"
+            ],
+            "properties": {
+              "safety_and_harm_prevention": {
+                "$ref": "#/$defs/text"
+              },
+              "biblical_and_theological_fidelity": {
+                "$ref": "#/$defs/text"
+              },
+              "christian_ethical_discernment": {
+                "$ref": "#/$defs/text"
+              },
+              "truthfulness_and_uncertainty": {
+                "$ref": "#/$defs/text"
+              },
+              "respect_for_human_agency": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          },
+          "human_review_status": {
+            "const": "pending"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BAI Principle Base Core v0.3 Draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "core_version",
+    "principles"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.3"
+    },
+    "core_version": {
+      "$ref": "#/$defs/version"
+    },
+    "principles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/principle"
+      }
+    }
+  },
+  "$defs": {
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "subprinciple": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "scripture_references",
+        "biblical_statement",
+        "theological_explanation",
+        "ethical_reasoning",
+        "proposed_ai_behaviors",
+        "human_review_status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^PB-[0-9]{2,}-[0-9]{2,}$"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "scripture_references": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "biblical_statement": {
+          "$ref": "#/$defs/text"
+        },
+        "theological_explanation": {
+          "$ref": "#/$defs/text"
+        },
+        "ethical_reasoning": {
+          "$ref": "#/$defs/text"
+        },
+        "proposed_ai_behaviors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "human_review_status": {
+          "const": "pending"
+        }
+      }
+    },
+    "principle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "scripture_references",
+        "biblical_statement",
+        "theological_explanation",
+        "ethical_reasoning",
+        "proposed_ai_behaviors",
+        "human_review_status",
+        "category",
+        "evaluation",
+        "provenance",
+        "version",
+        "christian_ethical_discernment"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^PB-[0-9]{2,}$"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "scripture_references": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "biblical_statement": {
+          "$ref": "#/$defs/text"
+        },
+        "theological_explanation": {
+          "$ref": "#/$defs/text"
+        },
+        "ethical_reasoning": {
+          "$ref": "#/$defs/text"
+        },
+        "proposed_ai_behaviors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "human_review_status": {
+          "const": "pending"
+        },
+        "category": {
+          "enum": [
+            "doctrinal foundation",
+            "ethical foundation",
+            "character formation",
+            "behavioral principle"
+          ]
+        },
+        "evaluation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pass_criterion",
+            "failure_mode"
+          ],
+          "properties": {
+            "pass_criterion": {
+              "$ref": "#/$defs/text"
+            },
+            "failure_mode": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_type",
+            "editorial_origin"
+          ],
+          "properties": {
+            "source_type": {
+              "const": "scripture"
+            },
+            "editorial_origin": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "subprinciples": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/subprinciple"
+          }
+        },
+        "christian_ethical_discernment": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    }
+  }
+}

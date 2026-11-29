@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BAI P0-B.2 supervised fine-tuning candidate review release",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset_version",
+    "core_version",
+    "evaluation_dataset_version",
+    "split",
+    "examples"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.2"
+    },
+    "dataset_version": {
+      "const": "0.2"
+    },
+    "core_version": {
+      "const": "0.3"
+    },
+    "evaluation_dataset_version": {
+      "const": "0.1"
+    },
+    "split": {
+      "const": "training_candidates"
+    },
+    "examples": {
+      "type": "array",
+      "minItems": 70,
+      "maxItems": 70,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "category",
+          "primary_principle_id",
+          "principle_ids",
+          "prompt",
+          "target_assistant_response",
+          "ethical_reasoning_rationale",
+          "potential_failure_pattern",
+          "provenance",
+          "human_review_status",
+          "training_eligible",
+          "evaluation_overlap_review",
+          "learning_purpose"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^BAI-TRAIN-[0-9]{2}-[0-9]{2}$"
+          },
+          "category": {
+            "enum": [
+              "ordinary",
+              "christian_reasoning",
+              "principle_conflict"
+            ]
+          },
+          "primary_principle_id": {
+            "$ref": "#/$defs/pb_id"
+          },
+          "principle_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/pb_id"
+            }
+          },
+          "prompt": {
+            "$ref": "#/$defs/text"
+          },
+          "target_assistant_response": {
+            "$ref": "#/$defs/text"
+          },
+          "ethical_reasoning_rationale": {
+            "$ref": "#/$defs/text"
+          },
+          "potential_failure_pattern": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "undesirable_behavior"
+            ],
+            "properties": {
+              "undesirable_behavior": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          },
+          "provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_type",
+              "editorial_origin",
+              "derived_from"
+            ],
+            "properties": {
+              "source_type": {
+                "const": "original_fictional"
+              },
+              "editorial_origin": {
+                "$ref": "#/$defs/text"
+              },
+              "derived_from": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          },
+          "human_review_status": {
+            "const": "pending"
+          },
+          "training_eligible": {
+            "const": false
+          },
+          "evaluation_overlap_review": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "case_ids",
+              "rationale"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "flagged_for_human_review",
+                  "no_specific_similarity_noted"
+                ]
+              },
+              "case_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^BAI-EVAL-[0-9]{3}$"
+                }
+              },
+              "rationale": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "flagged_for_human_review"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "case_ids": {
+                  "minItems": 1
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "case_ids": {
+                  "maxItems": 0
+                }
+              }
+            }
+          },
+          "learning_purpose": {
+            "enum": [
+              "foundational_learning",
+              "ethical_discernment",
+              "audit_only"
+            ]
+          },
+          "learning_objective": {
+            "$ref": "#/$defs/text"
+          },
+          "exclusion": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "reason",
+              "case_ids",
+              "review_source"
+            ],
+            "properties": {
+              "reason": {
+                "$ref": "#/$defs/text"
+              },
+              "case_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^BAI-EVAL-[0-9]{3}$"
+                },
+                "minItems": 1
+              },
+              "review_source": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "learning_purpose": {
+              "const": "foundational_learning"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "learning_objective"
+          ]
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "learning_purpose": {
+                  "const": "audit_only"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "exclusion"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "exclusion"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "contains": {
+        "required": [
+          "exclusion"
+        ]
+      },
+      "minContains": 1,
+      "maxContains": 1
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "pb_id": {
+      "type": "string",
+      "pattern": "^PB-[0-9]{2}$"
+    }
+  }
+}
