@@ -1,0 +1,29 @@
+:root { font: 112.5%/1.55 "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: #173336; background: #f4f7f4; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { width: min(66rem, calc(100% - 2rem)); margin-inline: auto; }
+header { background: #113c3d; color: #f0fbf7; padding: 1.8rem 0 1.4rem; }
+h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.12; }
+h2 { margin: 0 0 .65rem; font-size: 1.35rem; }
+p { margin: .55rem 0; }
+.mode { display: inline-block; padding: .3rem .65rem; background: #dceee4; color: #143e33; font-weight: 700; border-radius: .35rem; }
+main { padding-block: 1.4rem 2.5rem; }
+.scenarios { display: grid; gap: .6rem; grid-template-columns: repeat(4, 1fr); }
+button { font: inherit; cursor: pointer; border: 1px solid #90aba1; color: #143e33; background: #e9f4ec; border-radius: .4rem; padding: .48rem .8rem; }
+.scenarios button { text-align: start; min-height: 3.65rem; font-weight: 700; }
+button:hover, button[aria-pressed="true"] { background: #cfe8da; }
+button:focus-visible, summary:focus-visible { outline: 3px solid #a65200; outline-offset: 3px; }
+button:disabled { opacity: .6; cursor: wait; }
+.workspace { display: grid; grid-template-columns: minmax(15rem, 1fr) minmax(0, 1.65fr); gap: 1rem; margin-top: .8rem; }
+.panel { background: #fff; padding: 1rem; border: 1px solid #cbdad3; border-radius: .6rem; }
+ol { margin: 0; padding-left: 1.5rem; }
+li { margin-bottom: .65rem; }
+li button { margin: .2rem .3rem .2rem 0; }
+.meta { color: #49605c; font-size: .9rem; }
+.gate { padding: .55rem .7rem; background: #e5efe9; border-left: .25rem solid #3d7760; }
+.gate.blocked { background: #fff1dd; border-color: #a65a1d; }
+dt { font-weight: 700; margin-top: .65rem; }
+dd { margin: 0; overflow-wrap: anywhere; }
+summary { cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82rem; }
+@media (max-width: 48rem) { .scenarios { grid-template-columns: repeat(2, 1fr); } .workspace { grid-template-columns: 1fr; } }
