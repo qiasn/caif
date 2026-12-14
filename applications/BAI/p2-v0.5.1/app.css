@@ -1,0 +1,40 @@
+:root { color-scheme: light; font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; background: #edf3f4; color: #172b33; font-size: 100%; }
+* { box-sizing: border-box; }
+body { margin: 0; font-size: 1.24rem; line-height: 1.6; }
+header { background: #143c43; color: #fff; padding: 2rem 0; }
+.shell { width: min(55rem, 100% - 2rem); margin-inline: auto; }
+h1, h2, h3, p { margin-block: 0 .65rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15; }
+.brand { color: #8ee3d6; font-weight: 700; }
+main { padding-block: 1.6rem 2.5rem; }
+form, article { border: 1px solid #c0d1d3; border-radius: .8rem; padding: clamp(1rem, 4vw, 1.8rem); background: #fff; }
+.examples { display: grid; gap: .55rem; margin-block: .6rem 1.35rem; }
+button, textarea, select { font: inherit; color: inherit; border-radius: .5rem; }
+.examples button { text-align: left; background: #eef7f6; border: 1px solid #abc8c7; padding: .48rem .8rem; }
+button { cursor: pointer; }
+label { display: block; font-weight: 700; }
+textarea { width: 100%; padding: .8rem; border: 1px solid #67848a; resize: vertical; }
+.actions { display: flex; gap: .65rem; align-items: center; flex-wrap: wrap; margin-top: .7rem; }
+select { padding: .38rem 2rem .38rem .55rem; appearance: none; border: 1px solid #67848a; background: linear-gradient(45deg,transparent 48%,#143c43 50%) calc(100% - 15px) 54%/6px 6px no-repeat,linear-gradient(135deg,#143c43 48%,transparent 50%) calc(100% - 9px) 54%/6px 6px no-repeat,#fff; }
+#send { background: #136359; color: #fff; border: 0; padding: .55rem 1rem; }
+:focus-visible { outline: 3px solid #9a4e00; outline-offset: 3px; }
+#send:disabled { opacity: .65; cursor: wait; }
+article p { white-space: pre-wrap; margin-bottom: 1.2rem; }
+article h3 { color: #16594f; }
+#status { margin-block: .5rem; }
+aside,.fixture { margin-top: 1rem; padding: .6rem 1rem; border-left: 4px solid #35756c; }
+.fixture { background: #f8ead1; border-color: #a45f17; }
+[hidden] { display: none !important; }
+
+.selected-model { display: inline-block; padding: .18rem .6rem; background: #e1f3ef; color: #18473d; border-radius: .4rem; font-weight: 700; }
+article p { overflow-wrap: anywhere; line-height: 1.8; }
+@media (max-width: 38rem) {
+  body { font-size: 1.18rem; }
+  .actions > #send { flex-basis: 100%; }
+}
+
+.mode { font-weight: 700; color: #18473d; }
+
+article section { border-top: 1px solid #c0d1d3; padding-top: 1rem; }
+article details { margin-bottom: .8rem; }
+article summary { cursor: pointer; font-weight: 700; color: #16594f; }

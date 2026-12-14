@@ -1,0 +1,18 @@
+:root { color-scheme: light; font: 21px/1.65 system-ui, "Microsoft JhengHei", sans-serif; color: #182a27; background: #f1f5f1; }
+body { margin: 0; } main { max-width: 1000px; padding: 1rem; margin: auto; }
+header, section, main > details { border-radius: 14px; padding: .75rem 1.2rem; margin-block: .65rem; }
+header { background: #183f36; color: white; }
+section, main > details { background: white; border: 1px solid #b7c7bf; }
+section:empty { display: none; }
+h1, h2, h3, p { margin-block: .3em .55em; }
+button { min-height: 48px; font: inherit; color: #13392d; background: #f3f9f4; border: 1px solid #527768; padding: .35rem .7rem; border-radius: 8px; cursor: pointer; }
+button:disabled { color: #555; background: #eee; cursor: default; }
+button.primary, button[aria-current="step"] { background: #205444; color: white; }
+button:focus-visible, summary:focus-visible { outline: 3px solid #915500; }
+nav, .toolbar, #next { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: .6rem; }
+summary { cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; }
+#status { color: #205444; font-weight: bold; } #error { color: #842321; }
+article { border: 1px solid #b7c7bf; border-radius: 10px; padding: .8rem; }
+.grid { display: grid; gap: .7rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }

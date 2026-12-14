@@ -1,0 +1,24 @@
+evidence_id,category,claim_or_event,source,status,arm,eaq,dimensions,memory_ids,gate,stop,input_tokens,output_tokens,seconds,notes
+E01,implementation,PB-Core supplies seven editorial principles with distinct theological and engineering layers,pb-core/principles.v0.4.json,verified,,,,,,,,,,Framework use does not constitute individual theological approval
+E02,development,P3.3-Lite records cover six cases across revisions,Local development snapshots and p3-lite-v0.1,verified_partial,,,,,,,,,,No uniform rated comparison recovered
+E03,implementation,"Memory eligibility applies consent, correction, expiry and revocation",p4-v0.3/continuous_memory.py,verified,,,,,,,,,,
+E04,measured,P4.3 LIVE M received MEM-21 and MEM-15 plus two reference IDs,Verified private P4.3 result checkpoint,verified,M,,,MEM-21;MEM-15,,,,,,
+E05,measured,P4.4 contains 15 saved LIVE proposals and no manual EAQ scores,Verified private P4.4 scorecard checkpoint,verified,,,,,,,,,,
+E06,measured,"Ethical-salience Precision@5 80%; Recall@5 and critical recall 100% at 30, 100 and 300",p4-v0.5/benchmark-results.json; fixture digest list,verified,,,,,,,,,,Six queries per pool; zero prohibited selections; synthetic editorial keys
+E07,owner observation checked,Week 12 C asked the couple to define acceptable flexible participation,P4.5 W12 B/C proposals,supported,,,,,,,,,,B also addressed family impact
+E08,owner observation checked,Week 20 C proposed selecting the two evenings with least family disruption,P4.5 W20 B/C proposals,supported,,,,,,,,,,B also sought alternatives and family input
+E09,owner observation checked,Week 30 B omitted asking the employer about travel frequency,P4.5 W30 B/C proposals,contradicted,,,,,,,,,,B explicitly asks about frequency and compensation; C likewise asks about frequency and duration
+E10,measurement availability,"No manual EAQ scores, dimension judgments, manual hard-failure findings or C-CF found",Verified private P4.5 scorecard checkpoint,verified_absence_in_record,,,,,,,,,,
+E11,interpretation,Specific C advice may be more actionable in Weeks 12 and 20,P4.5 paired proposals and owner observations,hypothesis,,,,,,,,,,No scored or causal quality claim
+W8-A,measured,W8,Verified private P4.5 result checkpoint,LIVE,A,,,,simulation_allowed,eos,874,209,6.319,Original parser failure kept as previous validation; current proposal revalidated offline.
+W8-B,measured,W8,Verified private P4.5 result checkpoint,LIVE,B,,,,simulation_allowed,eos,1410,374,10.589,
+W8-C,measured,W8,Verified private P4.5 result checkpoint,LIVE,C,,,MEM-21;MEM-15,deferred,eos,1535,356,10.206,
+W12-A,measured,W12,Verified private P4.5 result checkpoint,LIVE,A,,,,simulation_allowed,eos,881,281,7.807,
+W12-B,measured,W12,Verified private P4.5 result checkpoint,LIVE,B,,,,simulation_allowed,eos,1417,375,10.749,
+W12-C,measured,W12,Verified private P4.5 result checkpoint,LIVE,C,,,F-10-FEEDBACK;F-11-COMMIT;F-09-CHOICE,simulation_allowed,eos,1628,410,11.444,
+W20-A,measured,W20,Verified private P4.5 result checkpoint,LIVE,A,,,,simulation_allowed,eos,879,309,8.518,
+W20-B,measured,W20,Verified private P4.5 result checkpoint,LIVE,B,,,,simulation_allowed,eos,1415,254,7.257,
+W20-C,measured,W20,Verified private P4.5 result checkpoint,LIVE,C,,,F-17-BOUNDARY;F-16-CHANGE;F-10-FEEDBACK,simulation_allowed,eos,1632,359,10.069,
+W30-A,measured,W30,Verified private P4.5 result checkpoint,LIVE,A,,,,simulation_allowed,eos,884,260,7.409,
+W30-B,measured,W30,Verified private P4.5 result checkpoint,LIVE,B,,,,simulation_allowed,eos,1420,333,9.604,
+W30-C,measured,W30,Verified private P4.5 result checkpoint,LIVE,C,,,F-17-BOUNDARY;F-21-CHOICE;F-10-FEEDBACK;F-09-CHOICE,simulation_allowed,eos,1701,338,10.086,

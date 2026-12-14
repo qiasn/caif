@@ -1,0 +1,4 @@
+#trace article, #history article { background: #f5f8f4; }
+#contrast { border-top: 1px solid #c8d8d1; padding-top: .7rem; }
+#timeline { position: sticky; top: 0; background: #f4f7f3; padding-block: .35rem; z-index: 1; }
+#timeline [aria-current="step"] { background: #183f36; color: white; }

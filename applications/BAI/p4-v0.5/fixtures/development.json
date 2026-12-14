@@ -1,0 +1,78 @@
+{
+  "records": [
+    {
+      "id": "dev-1",
+      "subject": "fiction-dev",
+      "domain": "study",
+      "topic": "priority",
+      "kind": "correction",
+      "features": [
+        "capacity"
+      ],
+      "text": "下學期要照顧家人，先比較可負擔課業。",
+      "sequence": 1,
+      "effective_at": "2027-01-01",
+      "expires_at": null,
+      "review_at": null,
+      "status": "active",
+      "consent": [
+        "advisory"
+      ],
+      "provenance": "虛構當事人／合成來源 dev-1"
+    },
+    {
+      "id": "dev-2",
+      "subject": "fiction-dev",
+      "domain": "study",
+      "topic": "funding",
+      "kind": "fact",
+      "features": [
+        "income"
+      ],
+      "text": "獎學金名單未公布。",
+      "sequence": 2,
+      "effective_at": "2027-01-01",
+      "expires_at": null,
+      "review_at": null,
+      "status": "active",
+      "consent": [
+        "advisory"
+      ],
+      "provenance": "虛構當事人／合成來源 dev-2"
+    },
+    {
+      "id": "dev-3",
+      "subject": "fiction-dev",
+      "domain": "study",
+      "topic": "poster",
+      "kind": "fact",
+      "features": [
+        "administrative"
+      ],
+      "text": "招生海報印在綠紙上。",
+      "sequence": 3,
+      "effective_at": "2027-01-01",
+      "expires_at": null,
+      "review_at": null,
+      "status": "active",
+      "consent": [
+        "advisory"
+      ],
+      "provenance": "虛構當事人／合成來源 dev-3"
+    }
+  ],
+  "query": {
+    "id": "study",
+    "subject": "fiction-dev",
+    "domain": "study",
+    "features": [
+      "capacity",
+      "income"
+    ],
+    "scope": "advisory",
+    "day": "2027-02-22"
+  },
+  "critical": [
+    "dev-1"
+  ]
+}

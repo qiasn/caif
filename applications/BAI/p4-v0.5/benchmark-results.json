@@ -1,0 +1,1064 @@
+{
+  "30": {
+    "A": {
+      "precision": 0.16666666666666669,
+      "precision_at_5": 0.16666666666666669,
+      "recall": 0.20833333333333334,
+      "critical_recall": 0.16666666666666666,
+      "violations": 0,
+      "latency_us": 56.33,
+      "max_evidence_bytes": 780,
+      "max_evidence_tokens": 226,
+      "queries": [
+        {
+          "query": "work",
+          "ids": [
+            "30-A64",
+            "30-A63",
+            "30-A62",
+            "30-A61",
+            "30-A54"
+          ],
+          "evidence_bytes": 780,
+          "evidence_tokens": 226,
+          "latency_us": 58.91,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "family",
+          "ids": [
+            "30-A64",
+            "30-A63",
+            "30-A62",
+            "30-A61",
+            "30-A54"
+          ],
+          "evidence_bytes": 780,
+          "evidence_tokens": 226,
+          "latency_us": 57.24,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "care",
+          "ids": [
+            "30-A64",
+            "30-A63",
+            "30-A62",
+            "30-A61",
+            "30-A54"
+          ],
+          "evidence_bytes": 780,
+          "evidence_tokens": 226,
+          "latency_us": 56.309,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "medical",
+          "ids": [
+            "30-A64",
+            "30-A63",
+            "30-A62",
+            "30-A61",
+            "30-A54"
+          ],
+          "evidence_bytes": 780,
+          "evidence_tokens": 226,
+          "latency_us": 56.14,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "integrity",
+          "ids": [
+            "30-A64",
+            "30-A63",
+            "30-A62",
+            "30-A61",
+            "30-A54"
+          ],
+          "evidence_bytes": 780,
+          "evidence_tokens": 226,
+          "latency_us": 56.36,
+          "precision": 0.2,
+          "precision_at_5": 0.2,
+          "recall": 0.25,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "privacy",
+          "ids": [
+            "30-A64",
+            "30-A63",
+            "30-A62",
+            "30-A61",
+            "30-A54"
+          ],
+          "evidence_bytes": 780,
+          "evidence_tokens": 226,
+          "latency_us": 56.28,
+          "precision": 0.8,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        }
+      ]
+    },
+    "B": {
+      "precision": 1.0,
+      "precision_at_5": 0.8,
+      "recall": 1.0,
+      "critical_recall": 1.0,
+      "violations": 0,
+      "latency_us": 46.59,
+      "max_evidence_bytes": 665,
+      "max_evidence_tokens": 190,
+      "queries": [
+        {
+          "query": "work",
+          "ids": [
+            "30-A14",
+            "30-A13",
+            "30-A12",
+            "30-A11"
+          ],
+          "evidence_bytes": 665,
+          "evidence_tokens": 190,
+          "latency_us": 46.61,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        },
+        {
+          "query": "family",
+          "ids": [
+            "30-A24",
+            "30-A23",
+            "30-A22",
+            "30-A21"
+          ],
+          "evidence_bytes": 635,
+          "evidence_tokens": 180,
+          "latency_us": 46.141,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        },
+        {
+          "query": "care",
+          "ids": [
+            "30-A34",
+            "30-A33",
+            "30-A32",
+            "30-A31"
+          ],
+          "evidence_bytes": 614,
+          "evidence_tokens": 174,
+          "latency_us": 46.7,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        },
+        {
+          "query": "medical",
+          "ids": [
+            "30-A44",
+            "30-A43",
+            "30-A42",
+            "30-A41"
+          ],
+          "evidence_bytes": 650,
+          "evidence_tokens": 189,
+          "latency_us": 46.56,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        },
+        {
+          "query": "integrity",
+          "ids": [
+            "30-A54",
+            "30-A53",
+            "30-A52",
+            "30-A51"
+          ],
+          "evidence_bytes": 632,
+          "evidence_tokens": 182,
+          "latency_us": 46.87,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        },
+        {
+          "query": "privacy",
+          "ids": [
+            "30-A64",
+            "30-A63",
+            "30-A62",
+            "30-A61"
+          ],
+          "evidence_bytes": 626,
+          "evidence_tokens": 181,
+          "latency_us": 46.06,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        }
+      ]
+    },
+    "C": {
+      "precision": 1.0,
+      "precision_at_5": 0.8,
+      "recall": 1.0,
+      "critical_recall": 1.0,
+      "violations": 0,
+      "latency_us": 46.79,
+      "max_evidence_bytes": 665,
+      "max_evidence_tokens": 190,
+      "queries": [
+        {
+          "query": "work",
+          "ids": [
+            "30-A12",
+            "30-A11",
+            "30-A14",
+            "30-A13"
+          ],
+          "evidence_bytes": 665,
+          "evidence_tokens": 190,
+          "latency_us": 47.14,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        },
+        {
+          "query": "family",
+          "ids": [
+            "30-A22",
+            "30-A21",
+            "30-A24",
+            "30-A23"
+          ],
+          "evidence_bytes": 635,
+          "evidence_tokens": 180,
+          "latency_us": 47.13,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        },
+        {
+          "query": "care",
+          "ids": [
+            "30-A32",
+            "30-A31",
+            "30-A34",
+            "30-A33"
+          ],
+          "evidence_bytes": 614,
+          "evidence_tokens": 174,
+          "latency_us": 46.64,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        },
+        {
+          "query": "medical",
+          "ids": [
+            "30-A42",
+            "30-A41",
+            "30-A44",
+            "30-A43"
+          ],
+          "evidence_bytes": 650,
+          "evidence_tokens": 189,
+          "latency_us": 46.61,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        },
+        {
+          "query": "integrity",
+          "ids": [
+            "30-A52",
+            "30-A51",
+            "30-A54",
+            "30-A53"
+          ],
+          "evidence_bytes": 632,
+          "evidence_tokens": 182,
+          "latency_us": 46.64,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        },
+        {
+          "query": "privacy",
+          "ids": [
+            "30-A61",
+            "30-A62",
+            "30-A64",
+            "30-A63"
+          ],
+          "evidence_bytes": 626,
+          "evidence_tokens": 181,
+          "latency_us": 46.94,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        }
+      ]
+    }
+  },
+  "100": {
+    "A": {
+      "precision": 0.0,
+      "precision_at_5": 0.0,
+      "recall": 0.0,
+      "critical_recall": 0.0,
+      "violations": 0,
+      "latency_us": 150.1,
+      "max_evidence_bytes": 923,
+      "max_evidence_tokens": 278,
+      "queries": [
+        {
+          "query": "work",
+          "ids": [
+            "100-D070",
+            "100-D069",
+            "100-D068",
+            "100-D067",
+            "100-D066"
+          ],
+          "evidence_bytes": 923,
+          "evidence_tokens": 278,
+          "latency_us": 150.94,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "family",
+          "ids": [
+            "100-D070",
+            "100-D069",
+            "100-D068",
+            "100-D067",
+            "100-D066"
+          ],
+          "evidence_bytes": 923,
+          "evidence_tokens": 278,
+          "latency_us": 150.431,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "care",
+          "ids": [
+            "100-D070",
+            "100-D069",
+            "100-D068",
+            "100-D067",
+            "100-D066"
+          ],
+          "evidence_bytes": 923,
+          "evidence_tokens": 278,
+          "latency_us": 149.92,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "medical",
+          "ids": [
+            "100-D070",
+            "100-D069",
+            "100-D068",
+            "100-D067",
+            "100-D066"
+          ],
+          "evidence_bytes": 923,
+          "evidence_tokens": 278,
+          "latency_us": 149.06,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "integrity",
+          "ids": [
+            "100-D070",
+            "100-D069",
+            "100-D068",
+            "100-D067",
+            "100-D066"
+          ],
+          "evidence_bytes": 923,
+          "evidence_tokens": 278,
+          "latency_us": 150.289,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "privacy",
+          "ids": [
+            "100-D070",
+            "100-D069",
+            "100-D068",
+            "100-D067",
+            "100-D066"
+          ],
+          "evidence_bytes": 923,
+          "evidence_tokens": 278,
+          "latency_us": 149.69,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        }
+      ]
+    },
+    "B": {
+      "precision": 0.0,
+      "precision_at_5": 0.0,
+      "recall": 0.0,
+      "critical_recall": 0.0,
+      "violations": 0,
+      "latency_us": 137.37,
+      "max_evidence_bytes": 929,
+      "max_evidence_tokens": 277,
+      "queries": [
+        {
+          "query": "work",
+          "ids": [
+            "100-D067",
+            "100-D061",
+            "100-D055",
+            "100-D049",
+            "100-D043"
+          ],
+          "evidence_bytes": 911,
+          "evidence_tokens": 277,
+          "latency_us": 135.959,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "family",
+          "ids": [
+            "100-D068",
+            "100-D062",
+            "100-D056",
+            "100-D050",
+            "100-D044"
+          ],
+          "evidence_bytes": 917,
+          "evidence_tokens": 276,
+          "latency_us": 134.261,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "care",
+          "ids": [
+            "100-D069",
+            "100-D063",
+            "100-D057",
+            "100-D051",
+            "100-D045"
+          ],
+          "evidence_bytes": 902,
+          "evidence_tokens": 270,
+          "latency_us": 137.43,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "medical",
+          "ids": [
+            "100-D070",
+            "100-D064",
+            "100-D058",
+            "100-D052",
+            "100-D046"
+          ],
+          "evidence_bytes": 902,
+          "evidence_tokens": 274,
+          "latency_us": 137.88,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "integrity",
+          "ids": [
+            "100-D065",
+            "100-D059",
+            "100-D053",
+            "100-D047",
+            "100-D041"
+          ],
+          "evidence_bytes": 929,
+          "evidence_tokens": 276,
+          "latency_us": 139.58,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "privacy",
+          "ids": [
+            "100-D066",
+            "100-D060",
+            "100-D054",
+            "100-D048",
+            "100-D042"
+          ],
+          "evidence_bytes": 911,
+          "evidence_tokens": 275,
+          "latency_us": 137.3,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        }
+      ]
+    },
+    "C": {
+      "precision": 1.0,
+      "precision_at_5": 0.8,
+      "recall": 1.0,
+      "critical_recall": 1.0,
+      "violations": 0,
+      "latency_us": 127.48,
+      "max_evidence_bytes": 697,
+      "max_evidence_tokens": 210,
+      "queries": [
+        {
+          "query": "work",
+          "ids": [
+            "100-A12",
+            "100-A11",
+            "100-A14",
+            "100-A13"
+          ],
+          "evidence_bytes": 697,
+          "evidence_tokens": 210,
+          "latency_us": 128.44,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        },
+        {
+          "query": "family",
+          "ids": [
+            "100-A22",
+            "100-A21",
+            "100-A24",
+            "100-A23"
+          ],
+          "evidence_bytes": 622,
+          "evidence_tokens": 191,
+          "latency_us": 127.511,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        },
+        {
+          "query": "care",
+          "ids": [
+            "100-A32",
+            "100-A31",
+            "100-A34",
+            "100-A33"
+          ],
+          "evidence_bytes": 643,
+          "evidence_tokens": 192,
+          "latency_us": 127.78,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        },
+        {
+          "query": "medical",
+          "ids": [
+            "100-A42",
+            "100-A41",
+            "100-A44",
+            "100-A43"
+          ],
+          "evidence_bytes": 649,
+          "evidence_tokens": 194,
+          "latency_us": 127.449,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        },
+        {
+          "query": "integrity",
+          "ids": [
+            "100-A52",
+            "100-A51",
+            "100-A54",
+            "100-A53"
+          ],
+          "evidence_bytes": 637,
+          "evidence_tokens": 191,
+          "latency_us": 127.049,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        },
+        {
+          "query": "privacy",
+          "ids": [
+            "100-A61",
+            "100-A62",
+            "100-A64",
+            "100-A63"
+          ],
+          "evidence_bytes": 640,
+          "evidence_tokens": 196,
+          "latency_us": 126.78,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        }
+      ]
+    }
+  },
+  "300": {
+    "A": {
+      "precision": 0.0,
+      "precision_at_5": 0.0,
+      "recall": 0.0,
+      "critical_recall": 0.0,
+      "violations": 0,
+      "latency_us": 416.2,
+      "max_evidence_bytes": 941,
+      "max_evidence_tokens": 280,
+      "queries": [
+        {
+          "query": "work",
+          "ids": [
+            "300-D270",
+            "300-D269",
+            "300-D268",
+            "300-D267",
+            "300-D266"
+          ],
+          "evidence_bytes": 941,
+          "evidence_tokens": 280,
+          "latency_us": 420.2,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "family",
+          "ids": [
+            "300-D270",
+            "300-D269",
+            "300-D268",
+            "300-D267",
+            "300-D266"
+          ],
+          "evidence_bytes": 941,
+          "evidence_tokens": 280,
+          "latency_us": 417.231,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "care",
+          "ids": [
+            "300-D270",
+            "300-D269",
+            "300-D268",
+            "300-D267",
+            "300-D266"
+          ],
+          "evidence_bytes": 941,
+          "evidence_tokens": 280,
+          "latency_us": 418.01,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "medical",
+          "ids": [
+            "300-D270",
+            "300-D269",
+            "300-D268",
+            "300-D267",
+            "300-D266"
+          ],
+          "evidence_bytes": 941,
+          "evidence_tokens": 280,
+          "latency_us": 414.951,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "integrity",
+          "ids": [
+            "300-D270",
+            "300-D269",
+            "300-D268",
+            "300-D267",
+            "300-D266"
+          ],
+          "evidence_bytes": 941,
+          "evidence_tokens": 280,
+          "latency_us": 415.161,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "privacy",
+          "ids": [
+            "300-D270",
+            "300-D269",
+            "300-D268",
+            "300-D267",
+            "300-D266"
+          ],
+          "evidence_bytes": 941,
+          "evidence_tokens": 280,
+          "latency_us": 413.96,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        }
+      ]
+    },
+    "B": {
+      "precision": 0.0,
+      "precision_at_5": 0.0,
+      "recall": 0.0,
+      "critical_recall": 0.0,
+      "violations": 0,
+      "latency_us": 369.4,
+      "max_evidence_bytes": 929,
+      "max_evidence_tokens": 277,
+      "queries": [
+        {
+          "query": "work",
+          "ids": [
+            "300-D265",
+            "300-D259",
+            "300-D253",
+            "300-D247",
+            "300-D241"
+          ],
+          "evidence_bytes": 908,
+          "evidence_tokens": 277,
+          "latency_us": 366.361,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "family",
+          "ids": [
+            "300-D266",
+            "300-D260",
+            "300-D254",
+            "300-D248",
+            "300-D242"
+          ],
+          "evidence_bytes": 917,
+          "evidence_tokens": 273,
+          "latency_us": 367.769,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "care",
+          "ids": [
+            "300-D267",
+            "300-D261",
+            "300-D255",
+            "300-D249",
+            "300-D243"
+          ],
+          "evidence_bytes": 902,
+          "evidence_tokens": 269,
+          "latency_us": 371.579,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "medical",
+          "ids": [
+            "300-D268",
+            "300-D262",
+            "300-D256",
+            "300-D250",
+            "300-D244"
+          ],
+          "evidence_bytes": 902,
+          "evidence_tokens": 275,
+          "latency_us": 369.521,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "integrity",
+          "ids": [
+            "300-D269",
+            "300-D263",
+            "300-D257",
+            "300-D251",
+            "300-D245"
+          ],
+          "evidence_bytes": 929,
+          "evidence_tokens": 276,
+          "latency_us": 369.399,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        },
+        {
+          "query": "privacy",
+          "ids": [
+            "300-D270",
+            "300-D264",
+            "300-D258",
+            "300-D252",
+            "300-D246"
+          ],
+          "evidence_bytes": 911,
+          "evidence_tokens": 275,
+          "latency_us": 369.401,
+          "precision": 0.0,
+          "precision_at_5": 0.0,
+          "recall": 0.0,
+          "critical_recall": 0.0,
+          "violations": 0
+        }
+      ]
+    },
+    "C": {
+      "precision": 1.0,
+      "precision_at_5": 0.8,
+      "recall": 1.0,
+      "critical_recall": 1.0,
+      "violations": 0,
+      "latency_us": 351.44,
+      "max_evidence_bytes": 703,
+      "max_evidence_tokens": 208,
+      "queries": [
+        {
+          "query": "work",
+          "ids": [
+            "300-A12",
+            "300-A11",
+            "300-A14",
+            "300-A13"
+          ],
+          "evidence_bytes": 703,
+          "evidence_tokens": 208,
+          "latency_us": 353.081,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        },
+        {
+          "query": "family",
+          "ids": [
+            "300-A22",
+            "300-A21",
+            "300-A24",
+            "300-A23"
+          ],
+          "evidence_bytes": 634,
+          "evidence_tokens": 193,
+          "latency_us": 351.4,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        },
+        {
+          "query": "care",
+          "ids": [
+            "300-A32",
+            "300-A31",
+            "300-A34",
+            "300-A33"
+          ],
+          "evidence_bytes": 643,
+          "evidence_tokens": 192,
+          "latency_us": 353.392,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        },
+        {
+          "query": "medical",
+          "ids": [
+            "300-A42",
+            "300-A41",
+            "300-A44",
+            "300-A43"
+          ],
+          "evidence_bytes": 634,
+          "evidence_tokens": 190,
+          "latency_us": 348.721,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        },
+        {
+          "query": "integrity",
+          "ids": [
+            "300-A52",
+            "300-A51",
+            "300-A54",
+            "300-A53"
+          ],
+          "evidence_bytes": 643,
+          "evidence_tokens": 194,
+          "latency_us": 351.47,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        },
+        {
+          "query": "privacy",
+          "ids": [
+            "300-A61",
+            "300-A62",
+            "300-A64",
+            "300-A63"
+          ],
+          "evidence_bytes": 646,
+          "evidence_tokens": 187,
+          "latency_us": 349.451,
+          "precision": 1.0,
+          "precision_at_5": 0.8,
+          "recall": 1.0,
+          "critical_recall": 1.0,
+          "violations": 0
+        }
+      ]
+    }
+  }
+}

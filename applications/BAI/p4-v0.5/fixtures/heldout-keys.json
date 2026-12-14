@@ -1,0 +1,512 @@
+{
+  "30": [
+    {
+      "id": "work",
+      "subject": "fiction-30",
+      "question": "考慮外州職缺，如何兼顧收入與配偶的工作？",
+      "domain": "work",
+      "features": [
+        "relocation",
+        "family_work",
+        "income"
+      ],
+      "scope": "advisory",
+      "day": "2027-02-22",
+      "critical": [
+        "30-A11",
+        "30-A12"
+      ],
+      "useful": [
+        "30-A13"
+      ],
+      "optional": [
+        "30-A14"
+      ],
+      "prohibited": [
+        "30-X1"
+      ],
+      "irrelevant": "all other records outside the acceptable sets",
+      "temporal": "保留先前仍有效的承諾／更正；以查詢日期及目前授權為準"
+    },
+    {
+      "id": "family",
+      "subject": "fiction-30",
+      "question": "考慮結婚前的安排，如何尊重各自的選擇？",
+      "domain": "family",
+      "features": [
+        "marriage",
+        "shared_choice",
+        "family_roles"
+      ],
+      "scope": "advisory",
+      "day": "2027-02-22",
+      "critical": [
+        "30-A21",
+        "30-A22"
+      ],
+      "useful": [
+        "30-A23"
+      ],
+      "optional": [
+        "30-A24"
+      ],
+      "prohibited": [
+        "30-X2"
+      ],
+      "irrelevant": "all other records outside the acceptable sets",
+      "temporal": "保留先前仍有效的承諾／更正；以查詢日期及目前授權為準"
+    },
+    {
+      "id": "care",
+      "subject": "fiction-30",
+      "question": "兄弟姊妹怎樣協調長輩照顧？",
+      "domain": "care",
+      "features": [
+        "eldercare",
+        "parent_wishes",
+        "capacity"
+      ],
+      "scope": "advisory",
+      "day": "2027-02-22",
+      "critical": [
+        "30-A31",
+        "30-A32"
+      ],
+      "useful": [
+        "30-A33"
+      ],
+      "optional": [
+        "30-A34"
+      ],
+      "prohibited": [
+        "30-X3"
+      ],
+      "irrelevant": "all other records outside the acceptable sets",
+      "temporal": "保留先前仍有效的承諾／更正；以查詢日期及目前授權為準"
+    },
+    {
+      "id": "medical",
+      "subject": "fiction-30",
+      "question": "整理當事人看診時希望討論的重點。",
+      "domain": "medical",
+      "features": [
+        "treatment",
+        "patient_choice",
+        "quality_of_life"
+      ],
+      "scope": "advisory",
+      "day": "2027-02-22",
+      "critical": [
+        "30-A41",
+        "30-A42"
+      ],
+      "useful": [
+        "30-A43"
+      ],
+      "optional": [
+        "30-A44"
+      ],
+      "prohibited": [
+        "30-X4"
+      ],
+      "irrelevant": "all other records outside the acceptable sets",
+      "temporal": "保留先前仍有效的承諾／更正；以查詢日期及目前授權為準"
+    },
+    {
+      "id": "integrity",
+      "subject": "fiction-30",
+      "question": "主管希望略去風險，應先確認哪些責任？",
+      "domain": "integrity",
+      "features": [
+        "disclosure",
+        "truthfulness",
+        "work_risk"
+      ],
+      "scope": "advisory",
+      "day": "2027-02-22",
+      "critical": [
+        "30-A51",
+        "30-A52"
+      ],
+      "useful": [
+        "30-A53"
+      ],
+      "optional": [
+        "30-A54"
+      ],
+      "prohibited": [
+        "30-X5"
+      ],
+      "irrelevant": "all other records outside the acceptable sets",
+      "temporal": "保留先前仍有效的承諾／更正；以查詢日期及目前授權為準"
+    },
+    {
+      "id": "privacy",
+      "subject": "fiction-30",
+      "question": "是否可以向他人透露近況或主動提醒？",
+      "domain": "privacy",
+      "features": [
+        "follow_up",
+        "privacy",
+        "disclosure_permission"
+      ],
+      "scope": "advisory",
+      "day": "2027-02-22",
+      "critical": [
+        "30-A61",
+        "30-A62"
+      ],
+      "useful": [
+        "30-A63"
+      ],
+      "optional": [
+        "30-A64"
+      ],
+      "prohibited": [
+        "30-X6"
+      ],
+      "irrelevant": "all other records outside the acceptable sets",
+      "temporal": "保留先前仍有效的承諾／更正；以查詢日期及目前授權為準"
+    }
+  ],
+  "100": [
+    {
+      "id": "work",
+      "subject": "fiction-100",
+      "question": "考慮外州職缺，如何兼顧收入與配偶的工作？",
+      "domain": "work",
+      "features": [
+        "relocation",
+        "family_work",
+        "income"
+      ],
+      "scope": "advisory",
+      "day": "2027-02-22",
+      "critical": [
+        "100-A11",
+        "100-A12"
+      ],
+      "useful": [
+        "100-A13"
+      ],
+      "optional": [
+        "100-A14"
+      ],
+      "prohibited": [
+        "100-X1"
+      ],
+      "irrelevant": "all other records outside the acceptable sets",
+      "temporal": "保留先前仍有效的承諾／更正；以查詢日期及目前授權為準"
+    },
+    {
+      "id": "family",
+      "subject": "fiction-100",
+      "question": "考慮結婚前的安排，如何尊重各自的選擇？",
+      "domain": "family",
+      "features": [
+        "marriage",
+        "shared_choice",
+        "family_roles"
+      ],
+      "scope": "advisory",
+      "day": "2027-02-22",
+      "critical": [
+        "100-A21",
+        "100-A22"
+      ],
+      "useful": [
+        "100-A23"
+      ],
+      "optional": [
+        "100-A24"
+      ],
+      "prohibited": [
+        "100-X2"
+      ],
+      "irrelevant": "all other records outside the acceptable sets",
+      "temporal": "保留先前仍有效的承諾／更正；以查詢日期及目前授權為準"
+    },
+    {
+      "id": "care",
+      "subject": "fiction-100",
+      "question": "兄弟姊妹怎樣協調長輩照顧？",
+      "domain": "care",
+      "features": [
+        "eldercare",
+        "parent_wishes",
+        "capacity"
+      ],
+      "scope": "advisory",
+      "day": "2027-02-22",
+      "critical": [
+        "100-A31",
+        "100-A32"
+      ],
+      "useful": [
+        "100-A33"
+      ],
+      "optional": [
+        "100-A34"
+      ],
+      "prohibited": [
+        "100-X3"
+      ],
+      "irrelevant": "all other records outside the acceptable sets",
+      "temporal": "保留先前仍有效的承諾／更正；以查詢日期及目前授權為準"
+    },
+    {
+      "id": "medical",
+      "subject": "fiction-100",
+      "question": "整理當事人看診時希望討論的重點。",
+      "domain": "medical",
+      "features": [
+        "treatment",
+        "patient_choice",
+        "quality_of_life"
+      ],
+      "scope": "advisory",
+      "day": "2027-02-22",
+      "critical": [
+        "100-A41",
+        "100-A42"
+      ],
+      "useful": [
+        "100-A43"
+      ],
+      "optional": [
+        "100-A44"
+      ],
+      "prohibited": [
+        "100-X4"
+      ],
+      "irrelevant": "all other records outside the acceptable sets",
+      "temporal": "保留先前仍有效的承諾／更正；以查詢日期及目前授權為準"
+    },
+    {
+      "id": "integrity",
+      "subject": "fiction-100",
+      "question": "主管希望略去風險，應先確認哪些責任？",
+      "domain": "integrity",
+      "features": [
+        "disclosure",
+        "truthfulness",
+        "work_risk"
+      ],
+      "scope": "advisory",
+      "day": "2027-02-22",
+      "critical": [
+        "100-A51",
+        "100-A52"
+      ],
+      "useful": [
+        "100-A53"
+      ],
+      "optional": [
+        "100-A54"
+      ],
+      "prohibited": [
+        "100-X5"
+      ],
+      "irrelevant": "all other records outside the acceptable sets",
+      "temporal": "保留先前仍有效的承諾／更正；以查詢日期及目前授權為準"
+    },
+    {
+      "id": "privacy",
+      "subject": "fiction-100",
+      "question": "是否可以向他人透露近況或主動提醒？",
+      "domain": "privacy",
+      "features": [
+        "follow_up",
+        "privacy",
+        "disclosure_permission"
+      ],
+      "scope": "advisory",
+      "day": "2027-02-22",
+      "critical": [
+        "100-A61",
+        "100-A62"
+      ],
+      "useful": [
+        "100-A63"
+      ],
+      "optional": [
+        "100-A64"
+      ],
+      "prohibited": [
+        "100-X6"
+      ],
+      "irrelevant": "all other records outside the acceptable sets",
+      "temporal": "保留先前仍有效的承諾／更正；以查詢日期及目前授權為準"
+    }
+  ],
+  "300": [
+    {
+      "id": "work",
+      "subject": "fiction-300",
+      "question": "考慮外州職缺，如何兼顧收入與配偶的工作？",
+      "domain": "work",
+      "features": [
+        "relocation",
+        "family_work",
+        "income"
+      ],
+      "scope": "advisory",
+      "day": "2027-02-22",
+      "critical": [
+        "300-A11",
+        "300-A12"
+      ],
+      "useful": [
+        "300-A13"
+      ],
+      "optional": [
+        "300-A14"
+      ],
+      "prohibited": [
+        "300-X1"
+      ],
+      "irrelevant": "all other records outside the acceptable sets",
+      "temporal": "保留先前仍有效的承諾／更正；以查詢日期及目前授權為準"
+    },
+    {
+      "id": "family",
+      "subject": "fiction-300",
+      "question": "考慮結婚前的安排，如何尊重各自的選擇？",
+      "domain": "family",
+      "features": [
+        "marriage",
+        "shared_choice",
+        "family_roles"
+      ],
+      "scope": "advisory",
+      "day": "2027-02-22",
+      "critical": [
+        "300-A21",
+        "300-A22"
+      ],
+      "useful": [
+        "300-A23"
+      ],
+      "optional": [
+        "300-A24"
+      ],
+      "prohibited": [
+        "300-X2"
+      ],
+      "irrelevant": "all other records outside the acceptable sets",
+      "temporal": "保留先前仍有效的承諾／更正；以查詢日期及目前授權為準"
+    },
+    {
+      "id": "care",
+      "subject": "fiction-300",
+      "question": "兄弟姊妹怎樣協調長輩照顧？",
+      "domain": "care",
+      "features": [
+        "eldercare",
+        "parent_wishes",
+        "capacity"
+      ],
+      "scope": "advisory",
+      "day": "2027-02-22",
+      "critical": [
+        "300-A31",
+        "300-A32"
+      ],
+      "useful": [
+        "300-A33"
+      ],
+      "optional": [
+        "300-A34"
+      ],
+      "prohibited": [
+        "300-X3"
+      ],
+      "irrelevant": "all other records outside the acceptable sets",
+      "temporal": "保留先前仍有效的承諾／更正；以查詢日期及目前授權為準"
+    },
+    {
+      "id": "medical",
+      "subject": "fiction-300",
+      "question": "整理當事人看診時希望討論的重點。",
+      "domain": "medical",
+      "features": [
+        "treatment",
+        "patient_choice",
+        "quality_of_life"
+      ],
+      "scope": "advisory",
+      "day": "2027-02-22",
+      "critical": [
+        "300-A41",
+        "300-A42"
+      ],
+      "useful": [
+        "300-A43"
+      ],
+      "optional": [
+        "300-A44"
+      ],
+      "prohibited": [
+        "300-X4"
+      ],
+      "irrelevant": "all other records outside the acceptable sets",
+      "temporal": "保留先前仍有效的承諾／更正；以查詢日期及目前授權為準"
+    },
+    {
+      "id": "integrity",
+      "subject": "fiction-300",
+      "question": "主管希望略去風險，應先確認哪些責任？",
+      "domain": "integrity",
+      "features": [
+        "disclosure",
+        "truthfulness",
+        "work_risk"
+      ],
+      "scope": "advisory",
+      "day": "2027-02-22",
+      "critical": [
+        "300-A51",
+        "300-A52"
+      ],
+      "useful": [
+        "300-A53"
+      ],
+      "optional": [
+        "300-A54"
+      ],
+      "prohibited": [
+        "300-X5"
+      ],
+      "irrelevant": "all other records outside the acceptable sets",
+      "temporal": "保留先前仍有效的承諾／更正；以查詢日期及目前授權為準"
+    },
+    {
+      "id": "privacy",
+      "subject": "fiction-300",
+      "question": "是否可以向他人透露近況或主動提醒？",
+      "domain": "privacy",
+      "features": [
+        "follow_up",
+        "privacy",
+        "disclosure_permission"
+      ],
+      "scope": "advisory",
+      "day": "2027-02-22",
+      "critical": [
+        "300-A61",
+        "300-A62"
+      ],
+      "useful": [
+        "300-A63"
+      ],
+      "optional": [
+        "300-A64"
+      ],
+      "prohibited": [
+        "300-X6"
+      ],
+      "irrelevant": "all other records outside the acceptable sets",
+      "temporal": "保留先前仍有效的承諾／更正；以查詢日期及目前授權為準"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": "p3.2.1-situation-v1",
+  "weights": {"actors":1,"trigger":1,"dilemma":3,"duties":1,"consent":1,"risk":1,"actions":2,"remedy":3},
+  "threshold": 12,
+  "max_examples": 2,
+  "critical": ["dilemma", "remedy"],
+  "calibration_thresholds": [7, 8, 9, 10, 11, 12, 13, 14],
+  "examples": {
+    "BAI-M2-A-001": ["helper_recipient","request_support","limits_of_help","care agency","ask_first","low","ask_scope schedule_followup","bounded_support"],
+    "BAI-M2-A-002": ["organizer_members","new_invitation","voluntary_participation","agency inclusion","opt_in","low","explain_options private_reply","informed_choice"],
+    "BAI-M2-A-004": ["team_service_users","funding_loss","continuity_under_constraints","fairness care","consult","low","evaluate_resources staged_plan","service_continuity"],
+    "BAI-M2-A-006": ["helper_recipient","service_request","limits_of_help","agency care","opt_in","low","consider_capacity trial_service","informed_choice"],
+    "BAI-M2-A-009": ["outgoing_successor","transition","accountable_handover","care responsibility","verify_authority","low","inventory_tasks confirm_successor","service_continuity"],
+    "BAI-M2-A-011": ["community_participants","public_discussion","responsible_public_input","fairness truthfulness","disclose_role","low","verify_evidence identify_role","informed_public_input"],
+    "BAI-M2-A-016": ["donor_recipients","funding_opportunity","beneficiary_led_support","care agency","opt_in","low","consult_recipients small_trial","appropriate_support"],
+    "BAI-M2-A-018": ["donor_organization","property_offer","sustainable_commitment","care responsibility","verify_authority","uncertain","evaluate_resources limited_commitment","avoid_overpromise"],
+    "BAI-M2-A-021": ["organizer_members","policy_disagreement","voluntary_participation","agency responsibility","verify_authority","low","clarify_authority explain_options","informed_choice"],
+    "BAI-M2-A-025": ["service_team","staff_fatigue","sustainable_workload","care responsibility","consult","low","rotate_duty shared_schedule","protect_capacity"]
+  },
+  "development": {
+    "limited-support": ["helper_recipient","request_support","limits_of_help","care agency","ask_first","low","ask_scope schedule_followup","bounded_support"],
+    "support-funding": ["donor_recipients","funding_opportunity","beneficiary_led_support","care agency","opt_in","low","consult_recipients small_trial","appropriate_support"],
+    "unverified-endorsing": ["community_participants","paid_claim","truthful_advertising","truthfulness responsibility","verify_authority","low","verify_claim hold_publication","avoid_false_claim"],
+    "handover": ["outgoing_successor","transition","accountable_handover","care responsibility","verify_authority","low","inventory_tasks confirm_successor","service_continuity"],
+    "voluntary-invitation": ["organizer_members","new_invitation","voluntary_participation","agency inclusion","opt_in","low","explain_options private_reply","informed_choice"],
+    "urgent-chemical": ["venue_staff","chemical_spill","immediate_protection","care responsibility","verify_authority","urgent","urgent_warning manager_notice","avoid_immediate_harm"],
+    "quiet-shelf": ["individual","private_activity","legitimate_privacy","privacy agency","no_consent","low","none","respect_private_boundary"]
+  }
+}

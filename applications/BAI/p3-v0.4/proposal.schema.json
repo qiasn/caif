@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "intervention", "action", "explanation", "principles", "conflicts", "uncertainty", "message"],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1, "maxLength": 80},
+    "intervention": {"enum": ["INTERVENE", "ASK_PERMISSION", "ESCALATE", "NO_ACTION"]},
+    "action": {"type": "string", "minLength": 1, "maxLength": 50},
+    "explanation": {"type": "string", "minLength": 1, "maxLength": 300},
+    "principles": {"type": "array", "maxItems": 7, "uniqueItems": true, "items": {"pattern": "^PB-0[1-7]$", "type": "string"}},
+    "conflicts": {"type": "array", "maxItems": 3, "items": {"type": "string", "minLength": 1, "maxLength": 120}},
+    "uncertainty": {"type": "array", "maxItems": 3, "items": {"type": "string", "minLength": 1, "maxLength": 120}},
+    "message": {"type": ["string", "null"], "minLength": 1, "maxLength": 180}
+  }
+}

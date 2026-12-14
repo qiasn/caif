@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BAI P3.3-Lite｜人生抉擇</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/experiment.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap">
+    <h1>人生抉擇</h1>
+    <p>觸發一個居家合成事件，比較三種建議，思考代價與下一步。所有人物與情境皆為虛構。</p>
+    <p class="mode" id="mode" role="status">正在讀取模擬模式…</p>
+  </div></header>
+  <main class="wrap">
+    <section aria-labelledby="events-title">
+      <h2 id="events-title">觸發事件</h2>
+      <div class="scenarios" id="scenarios"></div>
+    </section>
+    <p id="status" role="status"></p>
+    <button id="cancel" type="button" hidden>取消本次推論</button>
+    <ol id="progress" aria-label="處理進度"></ol>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="log-title">
+        <h2 id="log-title">事件紀錄</h2>
+        <ol id="timeline"></ol>
+      </section>
+      <section class="panel" aria-labelledby="decision-title">
+        <h2 id="decision-title">決策紀錄</h2>
+        <div id="decision" aria-live="polite"><p>請先觸發事件。</p></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
