@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAI 管理員登入</title>
+<link rel="stylesheet" href="/app.css">
+<script src="/owner-login.js" defer></script>
+<body>
+<main>
+<h1>BAI 管理員登入</h1>
+<p>登入後會回到您選擇的管理頁面。三個管理頁面共用同一個工作階段。</p>
+<form id="owner-login" method="post" action="/login">
+ <label for="owner-password">管理員密碼</label>
+ <input type="password" id="owner-password" autocomplete="current-password" required autofocus>
+ <button class="primary">登入</button>
+</form>
+<p id="login-status" role="status"></p>
+</main>
+</body>
+</html>

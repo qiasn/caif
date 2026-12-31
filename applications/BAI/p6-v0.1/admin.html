@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAI · 慕道友管理員</title>
+<link rel="stylesheet" href="/room.css">
+<script type="module" src="/admin.js"></script>
+<body><main>
+<h1>慕道友管理員</h1>
+<p id="admin-status" role="status">正在確認擁有者工作階段。</p>
+<p id="login-link" hidden><a href="./admin">重新登入管理員</a></p>
+<div id="admin-content" hidden>
+<section>
+ <h2>虛擬接待室外觀設定</h2>
+ <form id="settings">
+  <div class="room-controls">
+   <label>接待員 <select name="avatar"><option value="sage">成人女性 · 深綠</option><option value="plum">成人女性 · 梅紫</option></select></label>
+   <label>房間 <select name="room"><option value="study">暖色查經室</option><option value="quiet">安靜交談室</option></select></label>
+   <label>照明 <select name="lighting"><option value="warm">暖光</option><option value="daylight">日光</option></select></label>
+   <label>開場視角 <select name="framing"><option value="wide">全景</option><option value="close">接待員近景</option></select></label>
+   <label>接待員比例 <input type="number" name="scale" min=".8" max="1.5" step=".01" required></label>
+   <label>左右位置 <input type="number" name="position" min="-1" max="1" step=".01" required></label>
+   <label>接待員來源 <select name="avatar_source"><option value="built_in">內建 3D</option><option value="image">2D 肖像</option><option value="glb">自包含 GLB</option></select></label>
+   <label>背景 <select name="background"><option value="3d">互動式 3D</option><option value="image">2D 圖片</option><option value="video">2D 影片</option><option value="glb">自包含 GLB 場景</option></select></label>
+  </div>
+  <div class="actions">
+   <button type="button" id="preview-button">預覽</button>
+   <button type="submit" class="primary">套用</button>
+   <button type="button" id="default-button">恢復預設</button>
+  </div>
+ </form>
+ <p id="selected-files" role="status">可使用已套用的素材，或從下方選擇檔案。</p>
+ <details>
+  <summary>從 Windows 上傳 · Upload from Windows</summary>
+  <p>每個檔案最多 16 MiB。2D 圖片可作為肖像或背景，圖片中的人物不會自動變成可動的 3D 接待員。</p>
+  <div class="room-controls">
+   <label>2D 肖像<input type="file" id="upload-avatar-image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"></label>
+   <label>3D 接待員<input type="file" id="upload-avatar-glb" accept=".glb,model/gltf-binary"></label>
+   <label>2D 背景<input type="file" id="upload-background-image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"></label>
+   <label>影片背景（問答頁無聲播放）<input type="file" id="upload-background-video" accept=".mp4,.webm,video/mp4,video/webm"></label>
+   <label>3D 環境<input type="file" id="upload-background-glb" accept=".glb,model/gltf-binary"></label>
+  </div>
+ </details>
+ <details id="media-library">
+  <summary>瀏覽伺服器媒體 · Browse Uploaded Media</summary>
+  <p>可選擇 Ubuntu 上已註冊的素材。若檔案已透過 SCP 傳入媒體目錄，請先匯入。</p>
+  <div class="actions">
+   <button type="button" id="refresh-library">重新整理</button>
+   <button type="button" id="import-library">匯入現有檔案 · Import Existing Files</button>
+  </div>
+  <div id="import-result" role="status"></div>
+  <div id="library-preview" class="room" hidden></div>
+  <div id="library-items" class="media-library"></div>
+ </details>
+ <p id="upload-info" role="status"></p>
+ <p id="asset-features"></p>
+ <div id="preview-box" class="room" hidden></div>
+</section>
+<section>
+ <h2>迎賓劇設定</h2>
+ <form id="welcome-settings">
+  <label>迎賓方式 <select name="mode">
+   <option value="glb">3D 角色迎賓劇</option>
+   <option value="video">播放 MP4 影片</option>
+  </select></label>
+  <div id="welcome-video" hidden>
+   <label>迎賓影片 <select name="video"></select></label>
+   <p>可使用已套用的 MP4 背景，或另選媒體庫影片。播放迎賓劇時使用影片原聲，迎賓靜音仍有效。</p>
+   <label>從 Windows 上傳 MP4 <input type="file" id="upload-welcome-video" accept=".mp4,video/mp4"></label>
+  </div>
+  <div id="welcome-3d">
+ <label>從 Windows 上傳迎賓劇角色或房間 <input type="file" id="upload-welcome-glb" accept=".glb,model/gltf-binary"></label>
+
+  <div class="room-controls">
+   <label>長者 <select name="elder"></select></label>
+   <label>妻子 <select name="wife"></select></label>
+   <label>接待員 <select name="receptionist"></select></label>
+   <label>迎賓房間 <select name="room"></select></label>
+  </div>
+  <p>從已登錄的 GLB 選擇角色。未指派的角色使用暫用形象。</p>
+  <fieldset><legend>繁體中文台詞</legend>
+   <label>長者 <input name="zh-Hant-elder" maxlength="32" required></label>
+   <label>妻子 <input name="zh-Hant-wife" maxlength="32" required></label>
+   <label>接待員 <input name="zh-Hant-receptionist" maxlength="32" required></label>
+  </fieldset>
+  <fieldset><legend>English lines</legend>
+   <label>Elder <input name="en-elder" maxlength="100" required></label>
+   <label>Wife <input name="en-wife" maxlength="100" required></label>
+   <label>Receptionist <input name="en-receptionist" maxlength="100" required></label>
+  </fieldset>
+  <label>預覽語言 <select id="welcome-language"><option value="zh-Hant">繁體中文</option><option value="en">English</option></select></label>
+  </div>
+  <p id="welcome-upload-info" role="status"></p>
+  <button type="submit">套用迎賓劇</button>
+  <button type="button" id="welcome-default">恢復迎賓劇預設</button>
+ </form>
+ <div id="welcome-preview" class="room" hidden></div>
+ <div id="admin-welcome" class="welcome-controls">
+  <p data-welcome="caption" role="status" aria-live="polite"></p>
+  <p data-welcome="notice" class="welcome-note"></p>
+  <div class="actions">
+   <button type="button" data-welcome="play">播放迎賓劇</button>
+   <button type="button" data-welcome="pause" hidden>暫停</button>
+   <button type="button" data-welcome="skip">略過迎賓劇</button>
+   <button type="button" data-welcome="replay" hidden>重播迎賓劇</button>
+   <button type="button" data-welcome="mute" aria-pressed="false">迎賓靜音</button>
+   <button type="button" data-welcome="start" class="primary" hidden>開始查經問答</button>
+  </div>
+ </div>
+</section>
+<section>
+ <h2>最近的診斷紀錄</h2>
+ <label>篩選階段、類別或請求 <input id="filter" type="search" placeholder="選填，例如 Scripture、Theology、timeout"></label>
+ <button type="button" id="refresh">重新整理</button>
+ <div id="diagnostics"></div>
+</section>
+</div>
+</main></body></html>

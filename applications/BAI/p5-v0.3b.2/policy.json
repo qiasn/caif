@@ -1,0 +1,10 @@
+{
+  "version": "P5.3b.2",
+  "topics": ["gospel", "christian_ethics", "religious_belief", "moral_reasoning"],
+  "source_types": ["public_moltbook_post", "isolated_sandbox"],
+  "min_relevance": 2,
+  "max_depth": 3,
+  "daily_draft_budget": 5,
+  "max_revisions": 2,
+  "enabled": true
+}

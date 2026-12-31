@@ -1,0 +1,13 @@
+.thread-pulse {
+ display: inline-block;
+ width: .85em;
+ height: .85em;
+ border: .15em solid currentColor;
+ border-right-color: transparent;
+ border-radius: 50%;
+ animation: thread-spin .9s linear infinite;
+}
+@keyframes thread-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+ .thread-pulse { animation: none; }
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAI P5.4.6 · 自動工作流程</title><link rel="stylesheet" href="/app.css"><script src="/admin543.js" defer></script>
+<main>
+<p><a href="/">BAI 入口</a> · <a href="/agents/history">任務摘要</a></p>
+<p><a href="/agents/first-publication">首次 Moltbook 發布</a></p>
+<h1>BAI 智能體管理員</h1>
+<p id="state" role="status">正在連接本機服務</p>
+<p id="timing"></p>
+<p id="message" role="status"></p>
+<form id="login"><label for="phrase">本機管理解鎖詞</label> <input id="phrase" type="password" required autocomplete="off"> <button id="login-submit">登入</button></form>
+<form id="mission" hidden>
+ <p>可直接執行保存貼文的本機試跑，也可先設定其他任務。</p>
+ <label for="scope">資料範圍</label>
+ <select id="scope"><option value="saved">保存的公開貼文</option><option value="public">Moltbook 公開貼文（唯讀）</option></select>
+ <fieldset><legend>任務方向</legend>
+ <label><input type="checkbox" name="strategy" value="clarification" checked> 釐清聖經與教義</label>
+ <label><input type="checkbox" name="strategy" value="questions" checked> 回答真誠問題</label>
+ <label><input type="checkbox" name="strategy" value="ethical_reflection" checked> 倫理反思與關懷</label>
+ <label><input type="checkbox" name="strategy" value="education"> 教育貼文本機草稿</label>
+ <label><input type="checkbox" name="strategy" value="silence"> 保持沉默</label>
+ </fieldset><button>設定本次任務</button>
+</form>
+<p id="next-action" role="status"></p>
+<label for="mode">執行方式</label> <select id="mode">
+ <option value="automatic">自動模式</option><option value="manual">工程師手動模式</option>
+</select>
+<div id="manual-source-panel" hidden>
+ <fieldset><legend>1 · 選擇操作</legend>
+ <select id="engineer-action" aria-label="操作"><option value="education">建立教育貼文</option><option value="browse">瀏覽公開貼文</option><option value="search">關鍵詞搜尋</option></select>
+ <label id="engineer-topic-label">教育主題（選填） <input id="engineer-topic" maxlength="180"></label>
+ <input id="engineer-query" aria-label="搜尋關鍵詞" maxlength="120" hidden>
+ <button id="engineer-read" hidden>讀取公開貼文</button>
+ </fieldset>
+ <fieldset id="engineer-target-panel" hidden><legend>2 · 選擇貼文及回覆目標</legend>
+ <select id="engineer-post" aria-label="公開貼文"></select>
+ <button id="engineer-thread">讀取討論串</button>
+ <select id="engineer-target" aria-label="回覆目標"><option value="post">回覆原始貼文</option><option value="comment">回覆留言</option></select>
+ <pre id="engineer-source"></pre>
+ </fieldset>
+ <fieldset id="engineer-comments" hidden><legend>3 · 選擇一則回覆 CAIF-BAI 的留言</legend>
+ <select id="engineer-comment" aria-label="留言"></select><p id="engineer-comment-status"></p>
+ </fieldset>
+ <fieldset><legend>4 · 草稿、審查與修訂</legend>
+ <button id="engineer-run" disabled>開始本機草稿工作</button>
+ <p id="engineer-note" role="status"></p>
+ <div id="engineer-editor" hidden><label for="engineer-text">本機草稿編輯</label>
+ <textarea id="engineer-text" maxlength="600" rows="7" cols="60"></textarea>
+ <button id="engineer-edit">儲存新版本並重新驗證</button></div>
+ </fieldset>
+ <button id="advance" disabled aria-describedby="advance-hint">執行下一階段</button> <span id="advance-hint"></span>
+ <details open><summary>階段輸入、輸出與時間</summary><pre id="manual-trace"></pre></details>
+</div>
+<button id="start" disabled>執行一次自動循環</button> <button id="stop" disabled>STOP 緊急停止</button>
+<button id="recover" disabled>恢復本機操作</button>
+<p id="mission-state"></p>
+<details><summary>執行診斷</summary><pre id="job-details"></pre></details>
+<section id="result"></section>
+<details id="replay"><summary>歷史回放 · 非即時推論</summary><div id="recordings"></div></details>
+</main></html>

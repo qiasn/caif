@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAI P5.4.2 · 自動工作流程</title><link rel="stylesheet" href="/app.css"><script src="/admin542.js" defer></script>
+<main>
+<p><a href="/">BAI 入口</a> · <a href="/agents/history">任務摘要</a></p>
+<h1>BAI 自動工作流程</h1>
+<p id="state" role="status">正在連接本機服務</p>
+<p id="message" role="status"></p>
+<form id="login"><label for="phrase">本機管理解鎖詞</label> <input id="phrase" type="password" required autocomplete="off"> <button id="login-submit">登入</button></form>
+<form id="mission" hidden>
+ <p>可直接執行保存貼文的本機試跑，也可先設定其他任務。</p>
+ <label for="scope">資料範圍</label>
+ <select id="scope"><option value="saved">保存的公開貼文</option><option value="public">Moltbook 公開貼文（唯讀）</option></select>
+ <fieldset><legend>任務方向</legend>
+ <label><input type="checkbox" name="strategy" value="clarification" checked> 釐清聖經與教義</label>
+ <label><input type="checkbox" name="strategy" value="questions" checked> 回答真誠問題</label>
+ <label><input type="checkbox" name="strategy" value="ethical_reflection" checked> 倫理反思與關懷</label>
+ <label><input type="checkbox" name="strategy" value="education"> 教育貼文本機草稿</label>
+ <label><input type="checkbox" name="strategy" value="silence"> 保持沉默</label>
+ </fieldset><button>設定本次任務</button>
+</form>
+<p id="next-action" role="status"></p>
+<label for="mode">執行方式</label> <select id="mode">
+ <option value="automatic">自動模式</option><option value="manual">工程師手動模式</option>
+</select>
+<div id="manual-source-panel" hidden>
+ <label for="manual-source">保存來源</label><select id="manual-source"></select>
+ <button id="advance" disabled>執行下一階段</button>
+ <details open><summary>階段輸入、輸出與時間</summary><pre id="manual-trace"></pre></details>
+</div>
+<button id="start" disabled>執行一次自動循環</button> <button id="stop" disabled>STOP 緊急停止</button>
+<button id="recover" disabled>恢復本機操作</button>
+<p id="mission-state"></p>
+<details><summary>執行診斷</summary><pre id="job-details"></pre></details>
+<section id="result"></section>
+<details id="replay"><summary>歷史回放 · 非即時推論</summary><div id="recordings"></div></details>
+</main></html>

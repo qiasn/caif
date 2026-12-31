@@ -41,12 +41,12 @@ def seed(library):
             library.decide(id,"approved")
 
 
-def retrieve(library,case,fixture):
+def retrieve(library,case,fixture,only=None):
     candidates=[]
     evidence=[]
     tags=set(SCENARIOS[case])
     for row in sorted(library.rows.values(),key=lambda r:r["id"]):
-        if not library.eligible(row,fixture):
+        if (only is not None and row["id"]!=only) or not library.eligible(row,fixture):
             continue
         p=row["payload"]
         if not tags<=set(p["tags"]):
@@ -54,7 +54,8 @@ def retrieve(library,case,fixture):
         doc=library.rows[p["document"]]
         item=dict(id=row["id"],title=doc["payload"]["title"],source=doc["payload"]["source"],
                   version=doc["payload"]["version"],sha256=row["sha256"],
-                  segment_ids=p["segments"],document_sha256=doc["payload"]["original_sha256"],
+                  segment_ids=p["segments"],locations=[library.rows[x]["payload"].get("location") for x in p["segments"]],
+                  document_sha256=doc["payload"]["original_sha256"],
                   **{k:p[k] for k in ("summary","stakeholders","principles","references","tensions","actions",
                                        "limitations","uncertainty")})
         serialized=json.dumps(item,ensure_ascii=False)
@@ -87,7 +88,7 @@ def propose(case_id,arm,evidence,adapter=None):
                 raise ValueError("達到輸出上限。")
         else:
             raw=make_fixture(case,"B",action)
-            if arm=="D" and evidence:
+            if arm=="D" and evidence and evidence[0]["actions"]:
                 proposal=json.loads(raw)
                 proposal["advice"]["steps"]=[evidence[0]["actions"][0][:120]]
                 raw=json.dumps(proposal,ensure_ascii=False)

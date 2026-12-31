@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAI P5.1｜福音對談</title><link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script></head>
+<body><main>
+<header><p class="eyebrow">BAI P5.1 · 本機模型對談</p>
+<h1>人既然能行善，為甚麼還需要福音？</h1>
+<p lang="en">Why does humanity need the Gospel if people can already act morally?</p>
+<p>四個角色共享本機 Qwen3.5-9B，各有獨立指令與狀態，只接收通過治理檢查的公開發言。</p></header>
+<section aria-label="對談角色" class="roles">
+<div><strong>聖經 AI</strong><br>基督教福音與經文</div>
+<div><strong>世俗人文主義</strong><br>道德、尊嚴與證據</div>
+<div><strong>功利主義</strong><br>痛苦、饒恕與社會責任</div>
+<div><strong>治理觀察員</strong><br>逐輪檢視發言</div>
+</section>
+<nav aria-label="對談控制">
+<button id="start" disabled>開始</button><button id="pause" disabled>暫停</button>
+<button id="next" aria-describedby="next-help" disabled>下一輪</button><button id="stop" disabled>停止</button>
+</nav>
+<p id="next-help">開始後會自動進行。若要逐輪操作，請先暫停。</p>
+<p id="status" role="status">連接本機伺服器…</p>
+<section aria-label="對談紀錄" id="turns"></section>
+<section class="summary"><h2>比較摘要</h2><p id="summary">等候對談開始。</p>
+<p>理解與認同分開記錄。對談無法驗證其後的行動；歸信不列為成功條件。</p></section>
+<details><summary>研究紀錄與評估資料</summary><pre id="research"></pre></details>
+</main></body></html>

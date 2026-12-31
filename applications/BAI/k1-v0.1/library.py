@@ -84,6 +84,10 @@ class Library:
         self.file=Checkpoint(path)
         self.rows={}
         self.audit=[]
+        self.comparisons={}
+        self.comparison_history={}
+        self.standing={}
+        self.draft_audit=[]
         if self.file.path.stat().st_size:
             try:
                 with closing(sqlite3.connect(self.file.path.as_uri()+"?mode=ro",uri=True)) as db:
@@ -94,6 +98,10 @@ class Library:
                 if data["version"]!=1:
                     raise ValueError("知識庫版本不相容。")
                 self.rows,self.audit=data["rows"],data["audit"]
+                self.comparisons=data.get("comparisons",{})
+                self.comparison_history=data.get("comparison_history",{})
+                self.standing=data.get("standing",{})
+                self.draft_audit=data.get("draft_audit",[])
             except BaseException:
                 self.file.close()
                 raise
@@ -101,7 +109,7 @@ class Library:
     def close(self): self.file.close()
 
     def save(self):
-        self.file.save(dict(version=1,rows=self.rows,audit=self.audit))
+        self.file.save(dict(version=1,rows=self.rows,audit=self.audit,comparisons=self.comparisons,comparison_history=self.comparison_history,standing=self.standing,draft_audit=self.draft_audit))
 
     def log(self,id,operation):
         self.audit.append(dict(id=id,operation=operation,time=stamp()))
@@ -180,6 +188,9 @@ class Library:
         self.log(id,decision)
 
     def eligible(self,row,fixture):
+        if row["kind"]=="record" and row.get("standing_authorization") and not fixture:
+            from research import allowed as scoped_allowed
+            return scoped_allowed(self,row)
         if row["kind"]!="record" or not allowed(row,fixture):
             return False
         data=row["payload"]

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首次 Moltbook 發布</title>
+<link rel="stylesheet" href="/app.css"><script src="/first-publication.js" defer></script>
+<main>
+<h1>首次 Moltbook 發布</h1>
+<p>回覆 codeofgrace 的 Post 4 原始貼文。只允許一則公開留言。</p>
+<form id="owner-login" hidden>
+<label>擁有者密語 <input id="owner-phrase" type="password" required autocomplete="current-password"></label>
+<button>登入並繼續</button>
+</form>
+<p id="page-status" role="status">正在讀取保存的回覆。</p>
+<section id="closed-publication" hidden></section>
+<section id="publication-workflow">
+<h2>本次回覆</h2>
+<blockquote id="reply-text"></blockquote>
+<h2>發布檢查</h2>
+<ul id="checklist"><li>正在核對。</li></ul>
+<p id="publication" role="status"></p>
+<button type="button" id="complete-review" disabled aria-describedby="review-why">完成缺少的審查 · Complete Missing Review</button>
+<p id="review-why" role="status">正在核對本機審查狀態。</p>
+<p id="review-timestamp"></p>
+<button id="confirm-send" disabled aria-describedby="confirm-why">確認並送出一則留言</button>
+<p id="confirm-why">請稍候，正在核對發布條件。</p>
+<button id="reconcile" hidden>唯讀查核收據</button>
+</section>
+</main>
+</html>

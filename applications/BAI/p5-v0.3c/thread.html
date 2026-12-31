@@ -1,0 +1,39 @@
+<section aria-labelledby="thread-heading">
+ <h2 id="thread-heading">Moltbook 討論串</h2>
+ <p id="thread-readiness" role="status">正在連接本機伺服器</p>
+ <p id="publisher-status" role="status">Publisher DISABLED</p>
+ <label for="thread-post">公開貼文 ID</label>
+ <input id="thread-post" maxlength="80" autocomplete="off" value="33585456-84d6-4b8b-bf2a-6111a96359a0">
+ <div><button id="thread-load" aria-describedby="thread-load-help">讀取討論串</button> <span id="thread-load-help"></span></div>
+ <p id="thread-message" role="status"></p>
+ <p id="thread-progress" role="status" hidden><span class="thread-pulse" aria-hidden="true"></span> <span id="thread-stage"></span></p>
+ <details><summary>查看原始貼文與留言</summary><div id="thread-history"></div></details>
+ <label for="thread-mode">回覆方式</label>
+ <select id="thread-mode">
+  <option value="original" selected>Reply to Original Post · 回覆原始貼文</option>
+  <option value="comment">Reply to Comment · 回覆留言</option>
+ </select>
+ <span id="comment-selection" hidden>
+  <label for="thread-comment">回覆目標留言</label>
+  <select id="thread-comment" aria-describedby="thread-help"></select>
+ </span>
+ <p id="thread-help">請先載入公開貼文。</p>
+ <div><button id="thread-step" disabled aria-describedby="prepare-help">準備本機回覆</button> <span id="prepare-help"></span></div>
+ <div id="thread-output"></div>
+ <form id="publisher-authorization">
+  <label for="publisher-secret">本機發布解鎖詞</label>
+  <input id="publisher-secret" type="password" autocomplete="off" required disabled>
+  <button id="publisher-enable" disabled aria-describedby="publisher-help">授權這份回覆</button>
+  <p id="publisher-help" role="status"></p>
+ </form>
+ <div><button id="publisher-send" disabled aria-describedby="send-help">發布已授權的回覆</button> <span id="send-help"></span></div>
+ <div><button id="publisher-stop" aria-describedby="stop-help">STOP 發布</button> <span id="stop-help"></span></div>
+ <details id="demo-playback">
+  <summary>已保存示範回放 · 非即時推論</summary>
+  <label for="playback-run">保存的審查結果</label>
+  <select id="playback-run"></select>
+  <div id="playback-output"></div>
+ </details>
+ <details><summary>效能紀錄</summary><pre id="thread-performance"></pre></details>
+ <details><summary>發布紀錄</summary><div id="thread-receipts"></div></details>
+</section>

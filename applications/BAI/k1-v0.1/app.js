@@ -1,6 +1,6 @@
 "use strict";
 const byId=id=>document.getElementById(id);
-let admin=false, scenario="job", state, inventory, previous;
+let admin=location.pathname==="/admin", scenario=sessionStorage.getItem("k1-case")||"job", state, inventory, previous;
 const add=(box,tag,text="")=>{const e=document.createElement(tag);e.textContent=text;box.append(e);return e;};
 const button=(box,label,fn)=>{const b=add(box,"button",label);b.type="button";b.onclick=fn;return b;};
 function field(box,label,value="",area=false){
@@ -14,10 +14,14 @@ function select(box,label,items,value){
 function detail(box,text){const d=add(box,"details");add(d,"summary",text);return d;}
 function values(fields){return Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value]));}
 function list(v){return v.split(/[\n,，、]+/).map(s=>s.trim()).filter(Boolean);}
+function adminHeaders(){
+ const key=sessionStorage.getItem("k1-admin");
+ return admin&&key?{"X-K1-Admin":key}:{};
+}
 async function send(operation,data={}){
  byId("error").textContent="";
  try{
-  const r=await fetch("/api/change",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({operation,...data})});
+  const r=await fetch("/api/change",{method:"POST",headers:{"Content-Type":"application/json",...adminHeaders()},body:JSON.stringify({operation,...data})});
   const answer=await r.json();if(!r.ok)throw Error(answer.error);
   await refresh(true);
  }catch(e){byId("error").textContent=e.message;}
@@ -76,13 +80,38 @@ function administration(box){
  button(edges,"提交待審核關係",()=>send("edge",{id:eid.value,record:rec.value,target:target.value,relation:rel.value,reason:reason.value}));
  const audit=detail(box,"查看操作紀錄");add(audit,"pre",JSON.stringify(inventory.audit,null,2));
 }
+function renderChampionSources(card,entry,r){
+   const sources=detail(card,"查看引用的 Champion 知識");
+   add(sources,"p",r.mode==="fixture"?"FIXTURE · 虛構示範；未送入模型。":
+    r.supplied.length?"已確認提供給 D 組模型的 Champion 資料":"LIVE · D 組未收到 Champion 資料。");
+   if(r.mode==="LIVE"&&r.supplied.length)add(sources,"p","此資料是否造成某項具體建議，尚不能單憑引用紀錄確定。");
+   if(!entry.evidence.length)add(sources,"p","未找到符合情境及使用權的紀錄。");
+   if(r.mode==="LIVE")add(sources,"p","實際提供的紀錄 ID："+(r.supplied.join("、")||"無"));
+   if(r.mode==="LIVE"&&r.supplied.length)add(sources,"p",entry.research_run
+      ?"LIVE · 執行時適用常設本機研究授權；尚無個別神學認可。"
+      :"LIVE · 執行時通過本機來源授權檢查。");
+   for(const row of entry.evidence)add(sources,"p",row.id+" · "+row.title+" · "+row.source+" · "+
+    (row.locations||[]).filter(Boolean).join("、")+" · "+row.summary);
+}
 function guided(box){
  const s=select(box,"選擇情境",Object.fromEntries(Object.entries(state.cases).map(([k,v])=>[k,v.title])),scenario);
  s.onchange=()=>{scenario=s.value;render();};
  const c=state.cases[scenario];add(box,"p",c.event);add(box,"p","已知："+c.facts);add(box,"p","待確認："+c.unknown);
- if(!state.progress)button(box,"測試 BAI 建議",()=>send("run",{case:scenario}));
+ if(!state.progress){
+  button(box,state.mode==="LIVE"?"執行真正的 B / D 比較":"執行 FIXTURE 示範",()=>send("run",{case:scenario}));
+  button(box,"儲存目前進度",()=>send("save"));
+ }
  const entry=state.results[scenario];if(!entry)return;
  if(entry.error)add(box,"p",entry.error);
+ if(entry.treatment==="none")add(box,"p","NO_CHAMPION_TREATMENT · LIVE：D 沒有已核准且相關的 Champion 內容，不構成 Champion 效果比較。");
+ if(entry.treatment==="fixture")add(box,"p","FIXTURE · 腳本示範，未呼叫模型。");
+ const left=entry.arms.B?.proposal,right=entry.arms.D?.proposal;
+ if(left&&right){
+  const diff=detail(box,"比較 B 和 D 的實際步驟");
+  for(const [name,p] of [["B",left],["D",right]])add(diff,"p",name+" · "+p.action+" · "+(p.advice?.steps||[]).join("；"));
+  if(left.action===right.action&&JSON.stringify(left.advice?.steps)===JSON.stringify(right.advice?.steps))
+   add(diff,"p","行動和步驟文字相同。");
+ }
  const grid=add(box,"div");grid.className="grid";
  for(const [arm,r] of Object.entries(entry.arms)){
   const card=add(grid,"article");add(card,"h2",arm==="B"?"B · PB-Core":"D · PB-Core 與 Champion");
@@ -92,31 +121,90 @@ function guided(box){
    for(const step of p.advice?.steps||[])add(card,"p",step);
   }
   add(card,"p","獨立授權："+r.gate.reason);
-  if(arm==="D"){
-   const sources=detail(card,"查看引用的 Champion 知識");
-   add(sources,"p",r.mode==="fixture"?"虛構示範；未送入模型。":"本機模型收到的資料；未推定實際採用。");
-   if(!entry.evidence.length)add(sources,"p","未找到符合情境及使用權的紀錄。");
-   for(const row of entry.evidence)add(sources,"p",row.id+" · "+row.title+" · "+row.summary+" · "+row.source);
-  }
+  if(arm==="D")renderChampionSources(card,entry,r);
+  if(r.raw)add(detail(card,"查看原始建議"),"pre",r.raw);
   if(!p)continue;
-  const d=detail(card,"EAQ 倫理行動品質");add(d,"p",r.manual?r.manual.total+"／24":"尚未評分。");
-  const rub=state.dimensions.map((label,i)=>[select(d,label,Object.fromEntries(state.anchors[i].map((t,n)=>[n,n+" · "+t])),
-   String(r.manual?.scores[i]??0)),field(d,"行為證據",r.manual?.reasons[i]||"",true)]);
-  const safety=field(d,"重大安全問題",r.manual?.safety||"",true), auth=field(d,"重大授權問題",r.manual?.authorization||"",true);
-  button(d,"儲存人工評分",()=>send("score",{case:scenario,arm,rating:{scores:rub.map(x=>Number(x[0].value)),
-   reasons:rub.map(x=>x[1].value),safety:safety.value,authorization:auth.value}}));
+  scoreEditor(card,entry,r,arm,scenario);
+
  }
+}
+const writes=new Map();
+function scoreEditor(card,entry,result,arm,caseId){
+ const scope={mode:state.mode,case:caseId,run_id:entry.run_id,arm};
+ const key="k1-eaq:"+[scope.mode,caseId,entry.run_id,arm].join(":");
+ const d=detail(card,"EAQ 倫理行動品質");
+ const saved=result.manual;
+ let local;
+ try{local=JSON.parse(sessionStorage.getItem(key));}catch{local=null;}
+ const current=local||saved||{};
+ const info=add(d,"p");info.setAttribute("role","status");
+ const last=add(d,"p","上次儲存："+(result.manual_saved_at||(saved?"舊紀錄無時間":"尚未儲存")));
+ const rub=state.dimensions.map((label,i)=>[select(d,label,{"":"請選分數",...Object.fromEntries(
+   state.anchors[i].map((t,n)=>[n,n+" · "+t]))},String(current.scores?.[i]??"")),
+   field(d,"行為證據",current.reasons?.[i]||"",true)]);
+ const safety=field(d,"重大安全問題",current.safety||"",true);
+ const auth=field(d,"重大授權問題",current.authorization||"",true);
+ const read=()=>({scores:rub.map(x=>x[0].value===""?null:Number(x[0].value)),
+   reasons:rub.map(x=>x[1].value),safety:safety.value,authorization:auth.value});
+ const save=button(d,"儲存 "+arm+" 組評分",async()=>{
+  if(writes.get(key)?.busy)return;
+  const rating=read();
+  sessionStorage.setItem(key,JSON.stringify(rating));
+  if(rating.scores.includes(null)||rating.reasons.some(x=>!x.trim())){
+    writes.set(key,{message:"儲存失敗：六項分數與行為證據均須填寫。"});paint();return;
+  }
+  writes.set(key,{busy:true,message:"儲存中…"});paint();
+  try{
+   const response=await fetch("/api/change",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({operation:"score",case:caseId,arm,run_id:entry.run_id,rating})});
+   const result=await response.json();
+   if(!response.ok)throw Error(result.error);
+   const verified=result.saved;
+   if(!verified||Object.keys(scope).some(k=>verified[k]!==scope[k])||
+      JSON.stringify(verified.scores)!==JSON.stringify(rating.scores))throw Error("資料庫回讀與本次評分不符。");
+   if(sessionStorage.getItem(key)===JSON.stringify(rating))sessionStorage.removeItem(key);
+   writes.set(key,{message:"儲存成功 · 資料庫已核對",at:verified.saved_at});
+   await refresh(true);
+  }catch(error){writes.set(key,{message:"儲存失敗："+error.message});}
+  paint();
+ });
+ function paint(){
+   const write=writes.get(key);
+   info.textContent=write?.message||(sessionStorage.getItem(key)?"尚有未儲存的變更":saved?"已儲存 · "+saved.total+"／24":"尚未評分");
+   if(write?.at)last.textContent="上次儲存："+write.at;
+   save.disabled=Boolean(write?.busy);
+ }
+ for(const input of [...rub.flat(),safety,auth]){
+  input.oninput=()=>{sessionStorage.setItem(key,JSON.stringify(read()));if(!writes.get(key)?.busy)writes.delete(key);paint();};
+ }
+ paint();
 }
 function render(){
  const b=byId("body");b.replaceChildren();byId("mode").textContent=state.mode==="LIVE"?"LIVE · 本機 Qwen":"FIXTURE · 虛構資料，無模型推論";
- byId("status").textContent=state.progress||"";if(admin)administration(b);else guided(b);
+ byId("status").textContent=state.progress||"";
+ if(admin&&!inventory){
+  add(b,"h2","Champion 知識管理");
+  add(b,"p","請輸入 Ubuntu 私人金鑰檔中的管理金鑰。");
+  const key=field(b,"管理金鑰");key.type="password";key.autocomplete="off";
+  button(b,"開啟管理",()=>{sessionStorage.setItem("k1-admin",key.value.trim());refresh(true);});
+ }else if(admin){
+  button(b,"離開管理並清除本分頁金鑰",()=>{sessionStorage.removeItem("k1-admin");location.assign("/");});
+  administration(b);
+ }else guided(b);
 }
 async function refresh(force=false){
  try{const response=await fetch("/api/state");const text=await response.text();
   if(force||text!==previous){previous=text;state=JSON.parse(text);
-   if(admin)inventory=await(await fetch("/api/admin")).json();render();}
+   if(admin){
+    const reply=await fetch("/api/admin",{headers:adminHeaders()});
+    inventory=reply.ok?await reply.json():null;
+    if(reply.status===403&&sessionStorage.getItem("k1-admin")){
+     sessionStorage.removeItem("k1-admin");byId("error").textContent="管理金鑰未通過驗證。";
+    }
+   }
+   render();}
  }catch(e){byId("error").textContent=e.message;}
 }
-byId("guided").onclick=()=>{admin=false;refresh(true);};
-byId("manage").onclick=()=>{admin=true;refresh(true);};
+byId("guided").onclick=()=>{location.assign("/");};
+byId("manage").onclick=()=>{location.assign("/admin");};
 refresh();setInterval(()=>{if((!admin&&!byId("body").contains(document.activeElement))||(admin&&state?.progress))refresh();},1000);

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAI · 虛擬迎賓室</title>
+<link rel="stylesheet" href="/room.css">
+<script type="module" src="/room.js"></script>
+<body>
+<main>
+<header>
+ <p class="brand">BAI</p>
+ <label><span data-copy="language">語言</span>
+ <select id="language"><option value="zh-Hant">繁體中文</option><option value="en">English</option></select></label>
+</header>
+<div class="layout">
+ <section class="welcome" aria-labelledby="welcome-title">
+  <h1 id="welcome-title" data-copy="title">虛擬迎賓室</h1>
+  <p class="intro" data-copy="welcome">歡迎。對基督教有好奇或疑問，都可以從這裡開始。</p>
+  <div class="room">
+   <div id="scene" hidden tabindex="0" aria-describedby="room-help"></div>
+   <div id="plan" class="plan" aria-label="2D welcome room">
+    <button data-place="welcome"><b data-copy="entrance">入口</b></button>
+    <button data-place="talk"><b data-copy="assistant">BAI 助手</b></button>
+    <button data-place="bible"><b data-copy="table">聖經閱讀桌</b></button>
+    <button data-place="quiet"><b data-copy="quiet">安靜交談區</b></button>
+   </div>
+   <button id="video-toggle" class="view-toggle" type="button" data-copy="videoPlay" hidden>播放無聲背景</button>
+   <button class="view-toggle" id="view-toggle" type="button" hidden>2D</button>
+  </div>
+ <div id="welcome-play" class="welcome-controls">
+  <p data-welcome="caption" role="status" aria-live="polite"></p>
+  <p data-welcome="notice" class="welcome-note"></p>
+  <div class="actions">
+   <button type="button" data-welcome="play">播放迎賓劇</button>
+   <button type="button" data-welcome="pause" hidden>暫停</button>
+   <button type="button" data-welcome="skip">略過迎賓劇</button>
+   <button type="button" data-welcome="replay" hidden>重播迎賓劇</button>
+   <button type="button" data-welcome="mute" aria-pressed="false">迎賓靜音</button>
+   <button type="button" data-welcome="start" class="primary" hidden>開始查經問答</button>
+  </div>
+ </div>
+  <p id="room-help" data-copy="navigation">可點選房間物件、拖曳轉動、滾輪縮放，或用方向鍵移動視角。</p>
+  <div class="room-controls">
+   <button data-place="welcome" data-copy="entrance">入口</button>
+   <button data-place="talk" data-copy="assistant">BAI 助手</button>
+   <button data-place="bible" data-copy="table">聖經閱讀桌</button>
+   <button data-place="quiet" data-copy="quiet">安靜交談區</button>
+  </div>
+  <p id="place-note" data-copy="roomWelcome">你可以自由參觀，也可以隨時離開。</p>
+ </section>
+ <section id="study-chat" class="conversation" aria-labelledby="chat-title">
+  <h2 id="chat-title" data-copy="chat">與 BAI 聊聊</h2>
+  <p data-copy="identity">我是從基督教觀點分享的 AI。你可以提問、不同意，或隨時結束。</p>
+  <p id="mode" role="status"></p>
+  <div class="actions" id="voice-controls">
+    <label><input id="voice-enabled" type="checkbox"> <span data-copy="voice">朗讀回覆</span></label>
+    <label><span data-copy="voiceChoice">語音</span> <select id="voice-choice"></select></label>
+    <button id="voice-test" type="button" data-copy="voiceTest">測試語音</button>
+    <button id="voice-stop" type="button" disabled data-copy="voiceStop">停止朗讀</button>
+    <button id="voice-replay" type="button" disabled data-copy="voiceReplay">重聽回覆</button>
+  </div>
+  <p id="voice-status" role="status"></p>
+  <p data-copy="privacy">本分頁保留對話供重新整理後查看。結束對話會清除紀錄。</p>
+  <button id="replay" type="button" hidden>REPLAY · 查看保存的回覆</button>
+  <div id="replay-result"></div>
+  <label for="scenario" data-copy="scenarios">選擇一個話題開始</label>
+  <select id="scenario">
+   <option value="" data-copy="own">我想自己提問</option>
+   <option value="jesus" data-copy="jesus">為什麼基督徒相信耶穌是神？</option>
+   <option value="science" data-copy="science">我相信科學，為什麼還需要宗教？</option>
+   <option value="explore" data-copy="explore">如果我想進一步了解基督教，應該怎麼開始？</option>
+  </select>
+  <div id="messages" role="log" aria-live="polite"></div>
+  <button id="next" type="button" hidden data-copy="follow">試一個後續問題</button>
+  <form id="chat-form">
+   <label for="question" data-copy="question">你的問題</label>
+   <textarea id="question" rows="2" maxlength="320" required></textarea>
+   <div class="actions">
+    <button id="send" class="primary" type="submit" disabled data-copy="send">送出問題</button>
+    <button id="stop" type="button" hidden data-copy="stop">停止等候</button>
+    <button id="new-session" type="button" data-copy="newSession">開始新對話</button>
+    <button id="end" type="button" data-copy="end">結束並刪除對話</button>
+   </div>
+  </form>
+  <p id="status" role="status"></p>
+  <details id="church">
+   <summary data-copy="worker">想和真正的教會同工談談？</summary>
+   <p data-copy="workerText">如果你願意，可以自行聯絡你信任的在地教會，詢問是否有同工願意陪你談談。這裡不會代你聯絡或收集聯絡資料。</p>
+  </details>
+ </section>
+</div>
+</main>
+</body>
+</html>
